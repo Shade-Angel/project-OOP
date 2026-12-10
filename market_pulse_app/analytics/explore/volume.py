@@ -1,4 +1,4 @@
-#Объёмы(рекорды, оборот, выходные и будней, дни недели).
+'''Объёмы(рекорды, оборот, выходные и будней, дни недели).'''
 import pandas as pd
 from analytics.data_loader import load_market_data
 from analytics.explore import with_return
