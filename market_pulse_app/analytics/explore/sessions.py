@@ -1,4 +1,4 @@
-#Календарь
+'''Календарь'''
 import pandas as pd
 from analytics.data_loader import load_market_data
 
