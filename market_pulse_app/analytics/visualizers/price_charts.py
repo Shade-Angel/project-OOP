@@ -8,6 +8,7 @@ from analytics.metrics.technical import(
     calculate_rsi
 )
 
+plt.switch_backend("Agg")
 plt.style.use("seaborn-v0_8-darkgrid")
 
 def plot_price(df: pd.DataFrame, ticker: str, reports_dir: Path):

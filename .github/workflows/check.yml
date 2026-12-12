@@ -24,9 +24,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r market_pulse_app/requirements.txt
 
-      - name: Run tests
-        run: python market_pulse_app/test/run_test.py
-
       - name: Run tests (pytest)
         working-directory: market_pulse_app
-        run: python -m pytest test -q
+        run: python -m pytest -q
