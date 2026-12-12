@@ -7,6 +7,8 @@ database.py - engine, SessionLocal, Base и зависимость get_db для
 models.py - таблицы assets, quotes, watchlist в стиле Mapped/mapped_column; демо-пользователь user_id=1.
 import_dataset.py - переливает data/dataset.json в PostgreSQL; повторный запуск безопасен, --force перезаписывает.
 routes/api.py - APIRouter с префиксом /api; пока только /api/health.
+repositories.py - запросы к БД.
+services.py - бизнес-логика (карточка актива, котировки, лидеры, watchlist) метрики считаются готовыми функциями
 
 ## Запуск
 
