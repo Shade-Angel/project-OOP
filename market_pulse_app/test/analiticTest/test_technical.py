@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 from analytics.metrics.technical import(
     calculate_sma,
     calculate_bollinger,

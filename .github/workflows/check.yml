@@ -27,3 +27,6 @@ jobs:
       - name: Run tests (pytest)
         working-directory: market_pulse_app
         run: python -m pytest -q
+
+      - name: Lint (ruff)
+        run: ruff check market_pulse_app

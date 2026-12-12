@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 from analytics.metrics.portfolio import(
     calculate_metrics,
     calculate_correlation_matrix,

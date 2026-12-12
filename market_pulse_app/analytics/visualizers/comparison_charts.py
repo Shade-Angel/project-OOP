@@ -1,9 +1,7 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
-import numpy as np
 from pathlib import Path
-from matplotlib import cm
 
 plt.switch_backend("Agg")
 plt.style.use("seaborn-v0_8-darkgrid")
