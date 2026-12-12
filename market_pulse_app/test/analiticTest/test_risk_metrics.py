@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 from analytics.metrics.risk_metrics import(
     calculate_shape,
     calculate_sortino,

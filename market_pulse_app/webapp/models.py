@@ -1,18 +1,19 @@
 from sqlalchemy import(
-    BigInteger, Column, Date, Float, ForeignKey, Integer, String, UniqueConstraint
+    BigInteger, Date, Float, ForeignKey, Integer, String, UniqueConstraint
 )
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship,Mapped, mapped_column
 from webapp.database import Base
+from datetime import date as dt_date
 
 class Asset(Base):
     __tablename__ = "assets"
 
-    id = Column(Integer, primary_key=True)
-    ticker = Column(String(16), unique=True, nullable=False)
-    name = Column(String(100), nullable=False)
-    sector = Column(String(50), nullable=False, default="Unknown")
-    asset_type = Column(String(20), nullable=False, default="stock")
-    currency = Column(String(8), nullable=False, default="RUB")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticker: Mapped[str] = mapped_column(String(16), unique=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    sector: Mapped[str] = mapped_column(String(50), nullable=False, default="Unknown")
+    asset_type: Mapped[str] = mapped_column(String(20), nullable=False, default="stock")
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="RUB")
 
 
 class Quote(Base):
@@ -21,11 +22,12 @@ class Quote(Base):
         UniqueConstraint("asset_id", "date", name="uq_quote_asset_date"),
     )
 
-    id = Column(Integer, primary_key=True)
-    asset_id = Column(Integer, ForeignKey("assets.id"), nullable=False)
-    date = Column(Date, nullable=False)
-    close = Column(Float, nullable=False)
-    asset = relationship("Asset")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    asset_id: Mapped[int] = mapped_column(Integer, ForeignKey("assets.id"), nullable=False)
+    date: Mapped[dt_date] = mapped_column(Date, nullable=False)
+    close: Mapped[float] = mapped_column(Float, nullable=False)
+    volume:Mapped[int] = mapped_column(BigInteger, nullable=False, default=0)
+    asset: Mapped["Asset"] = relationship("Asset")
 
 class WatchlistItem(Base):
     __tablename__ = "watchlist"
@@ -33,7 +35,7 @@ class WatchlistItem(Base):
         UniqueConstraint("user_id", "asset_id", name="uq_watchlist_user_asset"),
     )
 
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, nullable=False, default=1)
-    asset_id = Column(Integer, ForeignKey("assets.id"), nullable=False)
-    asset = relationship("Asset")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    asset_id: Mapped[int] = mapped_column(Integer, ForeignKey("assets.id"), nullable=False)
+    asset: Mapped["Asset"] = relationship("Asset")

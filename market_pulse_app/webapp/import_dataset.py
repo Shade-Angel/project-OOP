@@ -20,6 +20,7 @@ def import_assets(session: Session, assets_meta: list[dict]) -> dict[str, int]:
         session.add(asset)
         session.flush()
         ids[asset.ticker] = asset.id
+   
     return ids
 
 
@@ -48,7 +49,7 @@ def import_quotes(session: Session, df: pd.DataFrame, ids: dict[str, int]) -> in
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Импорт данныз в БД")
+    parser = argparse.ArgumentParser(description="Импорт данных в БД")
     parser.add_argument("--force", action="store_true", help="очистить таблицы и заново импортировать")
     args = parser.parse_args()
     Base.metadata.create_all(engine)
@@ -64,11 +65,10 @@ def main() -> None:
             return
 
         df, asset_meta = load_market_data()
-        print("Загружены данные.")
         ids = import_assets(session, asset_meta)
         count = import_quotes(session, df, ids)
         session.commit()
-        print("импортированны активы и котирровки.")
+        print(f"Импортированы активы и котировки: {len(ids)} активов, {count} котировок")
 
 if __name__ == "__main__":
     main()

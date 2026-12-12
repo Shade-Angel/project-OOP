@@ -16,7 +16,7 @@ def test_plot_price_creates_file():
         "close": [100 + i * 0.5 for i in range(50)]
     }
     df = pd.DataFrame(data)
-    df.set_index("date", inplace=True)
+    df = df.set_index("date")
     
     reports_dir = Path(__file__).parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)
@@ -35,7 +35,7 @@ def test_plot_rsi_creates_file():
         "close": [100 + i * 0.5 for i in range(50)]
     }
     df = pd.DataFrame(data)
-    df.set_index("date", inplace=True)
+    df = df.set_index("date")
     
     reports_dir = Path(__file__).parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)

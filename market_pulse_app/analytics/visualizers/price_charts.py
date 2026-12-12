@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 import pandas as pd
-import numpy as np
 from pathlib import Path
 from analytics.metrics.technical import(
     calculate_sma, 
@@ -8,6 +7,7 @@ from analytics.metrics.technical import(
     calculate_rsi
 )
 
+plt.switch_backend("Agg")
 plt.style.use("seaborn-v0_8-darkgrid")
 
 def plot_price(df: pd.DataFrame, ticker: str, reports_dir: Path):

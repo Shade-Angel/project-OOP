@@ -12,7 +12,7 @@ def load_market_data() -> tuple[pd.DataFrame, list[dict]]:
 
     df = pd.DataFrame(data_json["quotes"])
     df["date"] = pd.to_datetime(df["date"])
-    df.set_index("date", inplace=True)
+    df = df.set_index("date")
     df = df.sort_index()
 
     assets_meta = data_json.get("assets", [])
