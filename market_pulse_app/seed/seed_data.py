@@ -27,7 +27,7 @@ def main():
         time.sleep(0.3)
 
     if failed:
-        for ticker, name, sector in failed:
+        for ticker, name, _sector in failed:
             print(f"  {ticker} ({name})...", end=" ")
             rows = generate_synthetic(ticker)
             all_quotes.extend(rows)

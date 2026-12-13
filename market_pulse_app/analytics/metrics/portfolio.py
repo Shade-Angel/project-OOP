@@ -14,12 +14,8 @@ def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame
         daily = ticker_df["close"].pct_change()
 
         total = (ticker_df["close"]).iloc[-1] / ticker_df["close"].iloc[0] - 1
-        if len(ticker_df) >= 21:
-            monthly = ticker_df["close"].pct_change(21).iloc[-1]
-        else:
-            monthly = 0.0
+        monthly = ticker_df["close"].pct_change(21).iloc[-1] if len(ticker_df) >= 21 else 0.0
         volatility = np.std(daily.dropna()) * np.sqrt(252)
-
         sharpe = calculate_shape(daily)
         sortino = calculate_sortino(daily)
         max_down = calculate_max_down(ticker_df["close"])

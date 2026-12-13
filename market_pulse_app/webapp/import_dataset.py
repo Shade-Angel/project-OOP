@@ -38,7 +38,7 @@ def import_quotes(session: Session, df: pd.DataFrame, ids: dict[str, int]) -> in
             "volume": int(volume),
         }
         for ticker, dt, close, volume in zip(
-            data["ticker"], dates, data["close"], data["volume"]
+            data["ticker"], dates, data["close"], data["volume"], strict = True
         )
     ]
 

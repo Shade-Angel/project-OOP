@@ -49,7 +49,7 @@ def fetch_moex(ticker: str) -> list[dict]:
             break
 
         for row in rows:
-            item = dict(zip(columns, row))
+            item = dict(zip(columns, row, strict = False))
             all_rows.append(item)
 
         if len(rows) < limit:
