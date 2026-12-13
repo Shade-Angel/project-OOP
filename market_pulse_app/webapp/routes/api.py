@@ -7,12 +7,12 @@ from fastapi import (
     HTTPException,
     Query,
 )
-from sqlalchemy.orm import Session
 from fastapi.responses import FileResponse, Response
+from sqlalchemy.orm import Session
 
 from webapp import repositories, services
 from webapp.database import get_db
-from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut, WatchlistAdd, CompareOut
+from webapp.shemas import AsseetSummaryOut, AssetOut, CompareOut, LeadersOut, QuoteOut, WatchlistAdd
 
 router = APIRouter(prefix="/api")
 DbSession = Annotated[Session, Depends(get_db)]
@@ -96,7 +96,7 @@ def market_chart(name: str):
 
 
 @router.get("/reports/{kind}/{ticker}.png")
-def report_chart(kind: str, ticker: str, session: Session = Depends(get_db)):
+def report_chart(kind: str, ticker: str, session: DbSession):
     """PNG по активу: price, rsi, drawdown, distribution."""
     if kind not in services.CHART_FUNCS:
         raise HTTPException(status_code=404, detail=f"Тип графика {kind} неизвестен")
@@ -108,9 +108,9 @@ def report_chart(kind: str, ticker: str, session: Session = Depends(get_db)):
 
 @router.get("/compare", response_model=CompareOut)
 def compare(
-    a: str = Query(...),
-    b: str = Query(...),
-    session: Session = Depends(get_db),
+    session: DbSession,
+    a: Annotated[str, Query()],
+    b: Annotated[str, Query()],
 ):
     """Сравнение двух активов: нормированные ряды, корреляция, метрики."""
     if a.upper() == b.upper():

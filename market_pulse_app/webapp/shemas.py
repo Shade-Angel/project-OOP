@@ -62,9 +62,8 @@ class WatchlistAdd(BaseModel):
 
 
 class CompareOut(BaseModel):
-    ticker: list[str]
+    tickers: list[str]
     dates: list[str]
     normalized: dict[str, list[float]]
     correlation: float | None
     metrics: list[MetricsOut]
-    

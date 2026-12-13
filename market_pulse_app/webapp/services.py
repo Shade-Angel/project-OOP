@@ -1,17 +1,15 @@
 import math
+import tempfile
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 from sqlalchemy.orm import Session
 
 from analytics.metrics.portfolio import calculate_metrics
+from analytics.visualizers.price_charts import plot_distribution, plot_drawdown, plot_price, plot_rsi
 from webapp import repositories
 from webapp.models import Asset, Quote
-
-import tempfile
-from pathlib import Path
-
-from analytics.visualizers.price_charts import plot_price, plot_rsi, plot_drawdown, plot_distribution
 
 METRIC_FIELDS = (
     "total",
