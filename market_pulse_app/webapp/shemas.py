@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
+
 class AssetOut(BaseModel):
     """Актив из справочника, читается прямо из ORM-объекта"""
     model_config = ConfigDict(from_attributes = True)

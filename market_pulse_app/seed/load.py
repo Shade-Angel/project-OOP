@@ -1,11 +1,11 @@
-import urllib.request
-import urllib.parse
 import json
-import time
 import ssl
+import time
 import urllib.error
-from config import START_DATE, END_DATE
+import urllib.parse
+import urllib.request
 
+from config import END_DATE, START_DATE
 
 
 def _open_url(url: str):

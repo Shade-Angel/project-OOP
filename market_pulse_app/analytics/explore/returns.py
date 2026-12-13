@@ -1,7 +1,8 @@
 '''Доходность(лидеры, рекорды, серии, просадки, максимальные значения)'''
 import pandas as pd
+
 from analytics.data_loader import load_market_data
-from analytics.explore import with_return, wide
+from analytics.explore import wide, with_return
 
 
 def leaders(df: pd.DataFrame):

@@ -1,12 +1,10 @@
 from pathlib import Path
+
 from analytics.data_loader import load_market_data
-from analytics.metrics.portfolio import (
-    calculate_metrics,
-    calculate_correlation_matrix,
-    calculate_sector
-)
-from analytics.visualizers.price_charts import generate_price_charts
+from analytics.metrics.portfolio import calculate_correlation_matrix, calculate_metrics, calculate_sector
 from analytics.visualizers.comparison_charts import generate_comparison_charts
+from analytics.visualizers.price_charts import generate_price_charts
+
 
 def setup_dir() -> Path:
     reports_dir = Path(__file__).parent.parent / "reports"

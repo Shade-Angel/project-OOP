@@ -1,19 +1,16 @@
 from datetime import date
+
 from fastapi import (
     APIRouter,
     Depends,
     HTTPException,
-    Query, 
+    Query,
 )
 from sqlalchemy.orm import Session
+
 from webapp import repositories, services
 from webapp.database import get_db
-from webapp.shemas import (
-    AssetOut,
-    AsseetSummaryOut,
-    LeadersOut,
-    QuoteOut
-)
+from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut
 
 router = APIRouter(prefix="/api")
 
@@ -44,7 +41,7 @@ def asset_quotes(
     start: date | None = Query(default = None),
     end: date | None = Query(default = None),
     session: Session = Depends(get_db),
-): 
+):
     """Котировки актива"""
     quotes = services.asset_quotes(session = session, ticker = ticker, start = start, end = end)
     if quotes is None:

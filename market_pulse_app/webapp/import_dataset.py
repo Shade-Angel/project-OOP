@@ -1,7 +1,9 @@
 import argparse
+
 import pandas as pd
 from sqlalchemy import insert
 from sqlalchemy.orm import Session
+
 from analytics.data_loader import load_market_data
 from webapp.database import Base, SessionLocal, engine
 from webapp.models import Asset, Quote, WatchlistItem
@@ -20,7 +22,7 @@ def import_assets(session: Session, assets_meta: list[dict]) -> dict[str, int]:
         session.add(asset)
         session.flush()
         ids[asset.ticker] = asset.id
-   
+
     return ids
 
 

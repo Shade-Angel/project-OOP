@@ -1,7 +1,9 @@
 import math
 from datetime import date
+
 import pandas as pd
 from sqlalchemy.orm import Session
+
 from analytics.metrics.portfolio import calculate_metrics
 from webapp import repositories
 from webapp.models import Asset, Quote

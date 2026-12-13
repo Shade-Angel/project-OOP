@@ -1,10 +1,7 @@
-import pandas as pd
 import numpy as np
-from analytics.metrics.statistics import(
-    calculate_skewness,
-    calculate_kurtosis,
-    get_distribution
-)
+import pandas as pd
+
+from analytics.metrics.statistics import calculate_kurtosis, calculate_skewness, get_distribution
 
 
 def test_skewn_symmetric():

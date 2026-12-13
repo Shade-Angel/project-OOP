@@ -1,10 +1,6 @@
 import pandas as pd
-from analytics.metrics.risk_metrics import(
-    calculate_shape,
-    calculate_sortino,
-    calculate_max_down,
-    calculate_var
-)
+
+from analytics.metrics.risk_metrics import calculate_max_down, calculate_shape, calculate_sortino, calculate_var
 
 
 def test_shape_ratio():

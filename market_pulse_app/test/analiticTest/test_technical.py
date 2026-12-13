@@ -1,9 +1,6 @@
 import pandas as pd
-from analytics.metrics.technical import(
-    calculate_sma,
-    calculate_bollinger,
-    calculate_rsi
-)
+
+from analytics.metrics.technical import calculate_bollinger, calculate_rsi, calculate_sma
 
 
 def test_sma():

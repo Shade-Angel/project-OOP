@@ -1,15 +1,17 @@
+from collections.abc import Callable, Generator
+from typing import Any
+
 import pandas as pd
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
+
+from webapp import create_app
 from webapp.database import Base, get_db
 from webapp.import_dataset import import_assets, import_quotes
 from webapp.models import Asset
-from fastapi.testclient import TestClient
-from webapp import create_app
-from collections.abc import Generator, Callable
-from typing import Any
 
 
 @pytest.fixture

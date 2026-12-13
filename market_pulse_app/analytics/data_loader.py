@@ -1,6 +1,8 @@
 import json
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
+
 
 def load_market_data() -> tuple[pd.DataFrame, list[dict]]:
     base_dir = Path(__file__).parent.parent

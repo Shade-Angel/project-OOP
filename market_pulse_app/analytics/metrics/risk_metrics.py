@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+
 def calculate_shape(returns: pd.Series, risk: float = 0.07) -> float:
     """
     Доходность на единицу риска.

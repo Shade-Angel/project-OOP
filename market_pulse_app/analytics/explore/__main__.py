@@ -1,5 +1,6 @@
 from analytics.data_loader import load_market_data
-from analytics.explore import returns, volume, sessions, market
+from analytics.explore import market, returns, sessions, volume
+
 
 def main():
     df, _ = load_market_data()

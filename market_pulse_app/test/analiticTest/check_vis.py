@@ -12,9 +12,9 @@ def main():
     df, _ = load_market_data()
     reports_dir = Path(__file__).parent.parent / "reports"
     reports_dir.mkdir(exist_ok=True)
-    
+
     generate_price_charts(df, ["SBER", "GAZP", "YDEX"], reports_dir)
-    
+
     files = list(reports_dir.glob("*.png"))
     print(f"Создано файлов: {len(files)}")
     for f in sorted(files):

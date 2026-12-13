@@ -1,12 +1,13 @@
 '''Рынок'''
 import pandas as pd
+
 from analytics.data_loader import load_market_data
-from analytics.explore import with_return, wide
+from analytics.explore import wide, with_return
 
 
 def moves(df: pd.DataFrame):
     p = with_return(df).reset_index().pivot_table(values='ret', index='date', columns='ticker')
-    down = (p < 0).sum(axis=1) 
+    down = (p < 0).sum(axis=1)
     up = (p > 0).sum(axis=1)
     bad = down[down >= 20]
     good = up[up >= 20]
@@ -78,6 +79,6 @@ def run(df):
     prices(df)
 
 
-if __name__ == '__main__': 
+if __name__ == '__main__':
     df, _ = load_market_data()
     run(df)

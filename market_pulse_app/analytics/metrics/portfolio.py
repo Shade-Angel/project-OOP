@@ -1,17 +1,9 @@
-import pandas as pd
 import numpy as np
-from analytics.metrics.risk_metrics import(
-    calculate_shape,
-    calculate_sortino,
-    calculate_max_down,
-    calculate_var
-)
+import pandas as pd
+
+from analytics.metrics.risk_metrics import calculate_max_down, calculate_shape, calculate_sortino, calculate_var
+from analytics.metrics.statistics import calculate_kurtosis, calculate_skewness, get_distribution
 from analytics.metrics.technical import calculate_rsi
-from analytics.metrics.statistics import(
-    calculate_skewness,
-    calculate_kurtosis,
-    get_distribution
-)
 
 
 def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame:
@@ -66,7 +58,7 @@ def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame
             "kurtosis": kurtosis,
             "mean": distribution["mean"],
             "return_std": distribution["std"]
-        })  
+        })
 
     return pd.DataFrame(res)
 

@@ -1,7 +1,9 @@
 from datetime import date
+
 import pytest
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+
 from webapp.models import Asset, Quote, WatchlistItem
 
 
