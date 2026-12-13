@@ -55,3 +55,7 @@ class LeadersOut(BaseModel):
 
     up: list[MetricsOut]
     down: list[MetricsOut]
+
+
+class WatchlistAdd(BaseModel):
+    ticker: str

@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from webapp import repositories, services
 from webapp.database import get_db
-from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut
+from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut, WatchlistAdd
 
 router = APIRouter(prefix="/api")
 DbSession = Annotated[Session, Depends(get_db)]
@@ -58,3 +58,28 @@ def market_leaders(
 ):
     """Топ роста и топ падения по доходности за период."""
     return services.market_leaders(session = session, limit = limit)
+
+
+@router.get("/watchlist", response_model = list[AsseetSummaryOut])
+def watchlist(session: DbSession):
+    """Список наблюдения пользователя."""
+    return services.watchlist(session = session)
+
+
+
+@router.post("/watchlist", response_model = AsseetSummaryOut, status_code = 201)
+def watchlist_add(payload: WatchlistAdd, session: DbSession):
+    """Добавление актива в список наблюдения."""
+    summary = services.watchlist_add(session = session, ticker = payload.ticker)
+    if summary is None:
+        raise HTTPException(status_code = 404, detail = f"Актив {payload.ticker} не найден")
+    return summary
+
+
+
+@router.delete("/watchlist/{ticker}", status_code = 204)
+def watchlist_remove(ticker: str, session: DbSession):
+    """Удаление актива из списка наблюдения."""
+    if not services.watchlist_remove(session = session, ticker = ticker):
+        raise HTTPException(status_code = 404, detail = f"Актив {ticker} не найден в списке наблюдения")
+    return None

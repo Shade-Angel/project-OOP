@@ -142,7 +142,7 @@ def watchlist_add(session: Session, ticker: str, user_id: int = 1) -> dict | Non
     asset = repositories.get_ticker_asset(session, ticker)
     if asset is None:
         return None
-    if repositories.get_watchlist_item(session, ticker, user_id):
+    if repositories.get_watchlist_item(session, ticker, user_id) is None:
         repositories.add_watchlist_item(session, asset.id, user_id)
         session.commit()
     return asset_summary(session, ticker)
