@@ -3,14 +3,18 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
-from webapp.database import Base
+from webapp.database import Base, get_db
 from webapp.import_dataset import import_assets, import_quotes
 from webapp.models import Asset
+from fastapi.testclient import TestClient
+from webapp import create_app
+from collections.abc import Generator, Callable
+from typing import Any
 
 
 @pytest.fixture
 def session():
-    engine = create_engine("sqlite://", poolclass=StaticPool)
+    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     Base.metadata.create_all(engine)
     TestingSession = sessionmaker(bind=engine)
     db = TestingSession()
@@ -48,3 +52,27 @@ def imported_data(session: Session) -> dict[str, int]:
     import_quotes(session, df, ids)
     session.commit()
     return ids
+
+
+@pytest.fixture
+def client(session: Session) -> Generator[TestClient, None, None]:
+    """
+    Создаёт тестовый HTTP-клиент FastAPI с подменой зависимости БД
+    на изолированную тестовую сессию.
+    """
+    app = create_app()
+    app.dependency_overrides[get_db] = lambda: session
+    with TestClient(app) as test_client:
+        yield test_client
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def get_json(client: TestClient) -> Callable[..., Any]:
+    """Выполняет GET-запрос, проверяет статус 200 и возвращает тело ответа."""
+    def _request(url: str, **params: Any) -> Any:
+        response = client.get(url, params=params or None)
+        assert response.status_code == 200
+        return response.json()
+
+    return _request
