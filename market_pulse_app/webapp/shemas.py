@@ -59,3 +59,12 @@ class LeadersOut(BaseModel):
 
 class WatchlistAdd(BaseModel):
     ticker: str
+
+
+class CompareOut(BaseModel):
+    ticker: list[str]
+    dates: list[str]
+    normalized: dict[str, list[float]]
+    correlation: float | None
+    metrics: list[MetricsOut]
+    

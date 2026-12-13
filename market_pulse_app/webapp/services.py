@@ -8,6 +8,11 @@ from analytics.metrics.portfolio import calculate_metrics
 from webapp import repositories
 from webapp.models import Asset, Quote
 
+import tempfile
+from pathlib import Path
+
+from analytics.visualizers.price_charts import plot_price, plot_rsi, plot_drawdown, plot_distribution
+
 METRIC_FIELDS = (
     "total",
     "monthly",
@@ -155,3 +160,78 @@ def watchlist_remove(session: Session, ticker: str, user_id: int = 1) -> bool:
     repositories.delete_watchlist_item(session, item)
     session.commit()
     return True
+
+
+CHART_FUNCS = {
+    "price": plot_price,
+    "rsi": plot_rsi,
+    "drawdown": plot_drawdown,
+    "distribution": plot_distribution,
+}
+REPORTS_DIR = Path(__file__).resolve().parent.parent / "reports"
+MARKET_CHARTS = (
+    "leaders",
+    "volatility",
+    "correlation",
+    "risk_return",
+    "sectors"
+)
+
+
+def compare_assets(session: Session, ticker_a: str, ticker_b: str) -> dict | None:
+    asset_a = repositories.get_ticker_asset(session, ticker_a)
+    asset_b = repositories.get_ticker_asset(session, ticker_b)
+    if asset_a is None or asset_b is None:
+        return None
+    quotes_a = repositories.list_quotes(session, asset_a.id)
+    quotes_b = repositories.list_quotes(session, asset_b.id)
+    wide = pd.DataFrame({
+        asset_a.ticker: {q.date: q.close for q in quotes_a},
+        asset_b.ticker: {q.date: q.close for q in quotes_b},
+    }).sort_index()
+    common = wide.dropna()
+    dates: list[str] = []
+    normalized: dict[str, list[float]] = {asset_a.ticker: [], asset_b.ticker: []}
+    correlation = None
+    if len(common) >= 2:
+        base = common / common.iloc[0] * 100
+        dates = [d.isoformat() for d in base.index]
+        normalized = {t: [round(float(v), 2) for v in base[t]] for t in base.columns}
+        returns = common.pct_change().dropna()
+        if len(returns) >= 3:
+            value = float(returns[asset_a.ticker].corr(returns[asset_b.ticker]))
+            correlation = None if math.isnan(value) else round(value, 4)
+    metrics = []
+    for asset, quotes in ((asset_a, quotes_a), (asset_b, quotes_b)):
+        if len(quotes) >= 2:
+            row = calculate_metrics(_quotes_frame(quotes, asset.ticker), _meta([asset]))
+            metrics.append(_row_dict(row.iloc[0]))
+    return {
+        "tickers": [asset_a.ticker, asset_b.ticker],
+        "dates": dates,
+        "normalized": normalized,
+        "correlation": correlation,
+        "metrics": metrics,
+    }
+
+
+
+def render_chart(session: Session, ticker: str, kind: str) -> bytes | None:
+    asset = repositories.get_ticker_asset(session, ticker)
+    if asset is None:
+        return None
+    quotes = repositories.list_quotes(session, asset.id)
+    if len(quotes) < 2:
+        return None
+    frame = _quotes_frame(quotes, asset.ticker)
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        CHART_FUNCS[kind](frame, asset.ticker, directory)
+        return (directory / f"{kind}_{asset.ticker}.png").read_bytes()
+
+
+def market_chart_path(name: str) -> Path | None:
+    if name not in MARKET_CHARTS:
+        return None
+    path = REPORTS_DIR / f"{name}.png"
+    return path if path.exists() else None

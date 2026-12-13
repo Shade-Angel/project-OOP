@@ -8,10 +8,11 @@ from fastapi import (
     Query,
 )
 from sqlalchemy.orm import Session
+from fastapi.responses import FileResponse, Response
 
 from webapp import repositories, services
 from webapp.database import get_db
-from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut, WatchlistAdd
+from webapp.shemas import AsseetSummaryOut, AssetOut, LeadersOut, QuoteOut, WatchlistAdd, CompareOut
 
 router = APIRouter(prefix="/api")
 DbSession = Annotated[Session, Depends(get_db)]
@@ -83,3 +84,38 @@ def watchlist_remove(ticker: str, session: DbSession):
     if not services.watchlist_remove(session = session, ticker = ticker):
         raise HTTPException(status_code = 404, detail = f"Актив {ticker} не найден в списке наблюдения")
     return None
+
+
+@router.get("/reports/market/{name}.png")
+def market_chart(name: str):
+    """Готовый общий график из reports/ (leaders, volatility, correlation, ...)."""
+    path = services.market_chart_path(name)
+    if path is None:
+        raise HTTPException(status_code=404, detail=f"График {name} не найден")
+    return FileResponse(path, media_type="image/png")
+
+
+@router.get("/reports/{kind}/{ticker}.png")
+def report_chart(kind: str, ticker: str, session: Session = Depends(get_db)):
+    """PNG по активу: price, rsi, drawdown, distribution."""
+    if kind not in services.CHART_FUNCS:
+        raise HTTPException(status_code=404, detail=f"Тип графика {kind} неизвестен")
+    data = services.render_chart(session, ticker, kind)
+    if data is None:
+        raise HTTPException(status_code=404, detail=f"Актив {ticker} не найден или история коротка")
+    return Response(content=data, media_type="image/png")
+
+
+@router.get("/compare", response_model=CompareOut)
+def compare(
+    a: str = Query(...),
+    b: str = Query(...),
+    session: Session = Depends(get_db),
+):
+    """Сравнение двух активов: нормированные ряды, корреляция, метрики."""
+    if a.upper() == b.upper():
+        raise HTTPException(status_code=422, detail="Тикеры должны различаться")
+    result = services.compare_assets(session, a, b)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Один из тикеров не найден")
+    return result
