@@ -3,18 +3,15 @@ from typing import Annotated
 
 from fastapi import (
     APIRouter,
-    Depends,
     HTTPException,
     Query,
 )
-from sqlalchemy.orm import Session
 
 from webapp import repositories, services
-from webapp.core.database import get_db
+from webapp.routes.deps import DbSession
 from webapp.schemas import AssetOut, AssetSummaryOut, QuoteOut
 
 router = APIRouter(prefix="/api")
-DbSession = Annotated[Session, Depends(get_db)]
 
 
 @router.get("/assets", response_model=list[AssetOut])

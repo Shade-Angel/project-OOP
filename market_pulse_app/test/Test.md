@@ -1,9 +1,10 @@
 ## Файлы
 
-- conftest.py (в webappTest) - фикстуры session, saved_asset, imported_data, client, get_json
-- analiticTest/ - тесты аналитики: метрики, риск, статистика, индикаторы и графики (PNG во временную папку).
+- conftest.py - общие фикстуры session, saved_asset, imported_data, client, get_json
+- analitics/ - тесты аналитики: метрики, риск, статистика, индикаторы и графики (PNG во временную папку).
 - dataTest/ - тесты данных делает очистку, генерацию, сохранение.
-- webappTest/ - тесты веб-приложения: модели, импорт, repositories, services, API, watchlist, compare, PNG.
+- seed/ - тесты проверяжщие данные.
+- webapp/ - тесты веб-приложения: модели, импорт, repositories, services, API, watchlist, compare, PNG.
 - scripts/check_vis.py - ручная проверка графиков на реальном датасете (python -m scripts.check_vis), пишет PNG в temp_reports/, не тест.
 
 ## Запуск

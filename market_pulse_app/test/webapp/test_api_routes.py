@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from typing import Any
 
-from httpx import Client
+from fastapi.testclient import TestClient
 
 
 def test_assets_list(get_json: Callable[..., Any], imported_data: dict[str, int]):
@@ -22,7 +22,7 @@ def test_asset_summary_ok(get_json: Callable[..., Any], imported_data: dict[str,
     assert abs(body["metrics"]["total"] - 0.015) < 1e-9
 
 
-def test_assets_summary_404(client: Client):
+def test_assets_summary_404(client: TestClient):
     """
     Для несуществующего актива, возвращается статус 404.
     """
@@ -38,7 +38,7 @@ def test_quotes_window(get_json: Callable[..., Any], imported_data: dict[str, in
     assert body[0]["close"] == 101.5
 
 
-def test_quotes_404(client: Client):
+def test_quotes_404(client: TestClient):
     """
     Для несуществующих котировок, возвращается статус 404.
     """
@@ -54,7 +54,7 @@ def test_leaders_limit(get_json: Callable[..., Any], imported_data: dict[str, in
     assert body["down"][0]["ticker"] == "GAZP"
 
 
-def test_leaders_limit_bad(client: Client):
+def test_leaders_limit_bad(client: TestClient):
     """
     Тест проверяет, что  при limit=0 эндпоинт возращается ошибка 422
     """
