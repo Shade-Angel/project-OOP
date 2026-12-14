@@ -6,5 +6,5 @@ if __name__ == "__main__":
         factory = True,
         reload = True,
         reload_dirs = ["webapp", "analytics"],
-        port = 800,
+        port = 8000,
     )

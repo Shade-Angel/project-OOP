@@ -30,7 +30,7 @@ class MetricsOut(BaseModel):
 
 
 
-class AsseetSummaryOut(BaseModel):
+class AssetSummaryOut(BaseModel):
     """Карточка актива, справочник + метрики"""
 
     ticker: str

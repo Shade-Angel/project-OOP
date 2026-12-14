@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from webapp import repositories, services
 from webapp.database import get_db
-from webapp.shemas import AsseetSummaryOut, AssetOut, CompareOut, LeadersOut, QuoteOut, WatchlistAdd
+from webapp.schemas import AssetOut, AssetSummaryOut, CompareOut, LeadersOut, QuoteOut, WatchlistAdd
 
 router = APIRouter(prefix="/api")
 DbSession = Annotated[Session, Depends(get_db)]
@@ -28,7 +28,7 @@ def list_assets(session: DbSession):
     return repositories.list_assets(session = session)
 
 
-@router.get("/assets/{ticker}", response_model = AsseetSummaryOut)
+@router.get("/assets/{ticker}", response_model = AssetSummaryOut)
 def asset_summary(ticker: str, session: DbSession):
     """Карточка актива с метриками"""
     summary = services.asset_summary(session = session, ticker = ticker)
@@ -61,14 +61,14 @@ def market_leaders(
     return services.market_leaders(session = session, limit = limit)
 
 
-@router.get("/watchlist", response_model = list[AsseetSummaryOut])
+@router.get("/watchlist", response_model = list[AssetSummaryOut])
 def watchlist(session: DbSession):
     """Список наблюдения пользователя."""
     return services.watchlist(session = session)
 
 
 
-@router.post("/watchlist", response_model = AsseetSummaryOut, status_code = 201)
+@router.post("/watchlist", response_model = AssetSummaryOut, status_code = 201)
 def watchlist_add(payload: WatchlistAdd, session: DbSession):
     """Добавление актива в список наблюдения."""
     summary = services.watchlist_add(session = session, ticker = payload.ticker)
