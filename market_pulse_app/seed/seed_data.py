@@ -1,6 +1,4 @@
-import shutil
 import time
-from pathlib import Path
 
 from clean import clean_data
 from config import ASSETS, OUTPUT_FILE
@@ -52,16 +50,6 @@ def main():
     print(f"Источники: {', '.join(dataset['meta']['sources'])}")
     print(f"Файл: {OUTPUT_FILE}")
 
-
-def cleanup_pycache():
-    root = Path(__file__).parent.parent
-    pycache_dirs = list(root.rglob("__pycache__"))
-
-    for pycache in pycache_dirs:
-        try:
-            shutil.rmtree(pycache)
-        except Exception as e:
-            print(e)
 
 if __name__ == "__main__":
     main()
