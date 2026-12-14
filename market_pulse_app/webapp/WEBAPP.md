@@ -38,3 +38,4 @@ compare, PNG по активу и общие PNG из reports/.
 - Графики (analytics/visualizers) рисуются в backend Agg: GUI не нужен, PNG только сохраняется.
 - Контейнер проброшен на 5433, так как у меня локальная служба postgresql-x64-18 занимает 5432.
 - Графики рисуются в backend Agg.
+- .env создаётся командой copy .env.example .env в папке market_pulse_app
