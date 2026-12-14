@@ -3,7 +3,8 @@ from pydantic import BaseModel, ConfigDict
 
 class AssetOut(BaseModel):
     """Актив из справочника, читается прямо из ORM-объекта"""
-    model_config = ConfigDict(from_attributes = True)
+
+    model_config = ConfigDict(from_attributes=True)
 
     ticker: str
     name: str
@@ -29,7 +30,6 @@ class MetricsOut(BaseModel):
     rsi: float
 
 
-
 class AssetSummaryOut(BaseModel):
     """Карточка актива, справочник + метрики"""
 
@@ -40,14 +40,12 @@ class AssetSummaryOut(BaseModel):
     metrics: MetricsOut | None
 
 
-
 class QuoteOut(BaseModel):
     """Одна дневная котировка"""
 
     date: str
     close: float
     volume: int
-
 
 
 class LeadersOut(BaseModel):

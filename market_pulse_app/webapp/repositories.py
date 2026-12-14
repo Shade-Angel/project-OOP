@@ -1,4 +1,5 @@
 """Слой репозиториев: только запросы к БД, без бизнес-логики."""
+
 from datetime import date
 
 from sqlalchemy import select
@@ -31,11 +32,7 @@ def list_quotes(
 
 
 def list_watchlist_item(session: Session, user_id: int = 1) -> list[WatchlistItem]:
-    stmt = (
-        select(WatchlistItem)
-        .where(WatchlistItem.user_id == user_id)
-        .order_by(WatchlistItem.id)
-    )
+    stmt = select(WatchlistItem).where(WatchlistItem.user_id == user_id).order_by(WatchlistItem.id)
     return list(session.scalars(stmt))
 
 
@@ -49,7 +46,7 @@ def get_watchlist_item(session: Session, ticker: str, user_id: int = 1) -> Watch
 
 
 def add_watchlist_item(session: Session, asset_id: int, user_id: int = 1) -> WatchlistItem:
-    item = WatchlistItem(user_id = user_id, asset_id = asset_id)
+    item = WatchlistItem(user_id=user_id, asset_id=asset_id)
     session.add(item)
     session.flush()
     return item

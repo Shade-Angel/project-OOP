@@ -12,14 +12,14 @@ def _make_df(mode: str = "single") -> pd.DataFrame:
         data = {
             "date": pd.date_range("2023-01-01", periods=50),
             "ticker": ["SBER"] * 50,
-            "close": [100 + i * 0.5 for i in range(50)]
+            "close": [100 + i * 0.5 for i in range(50)],
         }
     elif mode == "two":
         dates = pd.date_range("2023-01-01", periods=25)
         data = {
             "date": list(dates) * 2,
             "ticker": ["SBER"] * 25 + ["GAZP"] * 25,
-            "close": [100 + i * 0.5 for i in range(25)] + [200 - i * 0.3 for i in range(25)]
+            "close": [100 + i * 0.5 for i in range(25)] + [200 - i * 0.3 for i in range(25)],
         }
     else:
         raise ValueError(f"Неизвестный mode: {mode}. Допустимые: 'single', 'two'")
@@ -32,15 +32,18 @@ def _make_df(mode: str = "single") -> pd.DataFrame:
 def _make_assets_meta(ticker: str = "SBER", name: str = "Сбербанк", sector: str = "Финансы") -> list[dict]:
     return [{"ticker": ticker, "name": name, "sector": sector}]
 
+
 def _make_metrics_df() -> pd.DataFrame:
-    return pd.DataFrame({
-        "ticker": ["SBER", "GAZP", "LKOH"],
-        "sector": ["Финансы", "Нефть", "Нефть"],
-        "total": [0.1, 0.2, 0.15],
-        "volatility": [0.3, 0.4, 0.35],
-        "sharpe": [1.0, 1.5, 1.2],
-        "max_down": [-0.2, -0.3, -0.25]
-    })
+    return pd.DataFrame(
+        {
+            "ticker": ["SBER", "GAZP", "LKOH"],
+            "sector": ["Финансы", "Нефть", "Нефть"],
+            "total": [0.1, 0.2, 0.15],
+            "volatility": [0.3, 0.4, 0.35],
+            "sharpe": [1.0, 1.5, 1.2],
+            "max_down": [-0.2, -0.3, -0.25],
+        }
+    )
 
 
 def test_metrics_dataframe():
@@ -61,10 +64,7 @@ def test_metrics_has_columns():
     df = _make_df(mode="single")
     meta = _make_assets_meta()
     res = calculate_metrics(df, meta)
-    req_col = {
-        "ticker", "name", "sector", "last_price", "total",
-        "volatility", "sharpe", "max_down", "rsi"
-    }
+    req_col = {"ticker", "name", "sector", "last_price", "total", "volatility", "sharpe", "max_down", "rsi"}
     assert req_col.issubset(set(res.columns))
 
 
@@ -105,14 +105,16 @@ def test_sector_sort():
     """
     Тест проверяет, что сектора должны быть отсортированы по доходности.
     """
-    metrics = pd.DataFrame({
-        "ticker": ["A", "B", "C"],
-        "sector": ["Сектор1", "Сектор2", "Сектор3"],
-        "total": [0.1, 0.3, 0.2],
-        "volatility": [0.3, 0.4, 0.35],
-        "sharpe": [1.0, 1.5, 1.2],
-        "max_down": [-0.2, -0.3, -0.25]
-    })
+    metrics = pd.DataFrame(
+        {
+            "ticker": ["A", "B", "C"],
+            "sector": ["Сектор1", "Сектор2", "Сектор3"],
+            "total": [0.1, 0.3, 0.2],
+            "volatility": [0.3, 0.4, 0.35],
+            "sharpe": [1.0, 1.5, 1.2],
+            "max_down": [-0.2, -0.3, -0.25],
+        }
+    )
     result = calculate_sector(metrics)
     returns = result["total"].tolist()
     assert returns == sorted(returns, reverse=True)

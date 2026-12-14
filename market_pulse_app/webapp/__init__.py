@@ -7,12 +7,7 @@ from webapp.routes.api import router
 
 def create_app() -> FastAPI:
     app = FastAPI(title="App web")
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=CORS_ORIGINS,
-        allow_methods=["*"],
-        allow_headers=["*"]
-    )
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
     app.include_router(router)
     return app

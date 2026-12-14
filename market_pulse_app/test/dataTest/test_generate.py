@@ -27,7 +27,6 @@ def test_different_tickers_give_different_result():
     assert generate_synthetic("SBER")[0]["close"] != generate_synthetic("GAZP")[0]["close"]
 
 
-
 def test_same_result():
     import os
     import subprocess
@@ -41,7 +40,10 @@ def test_same_result():
         env = dict(os.environ, PYTHONHASHSEED=hash_seed, PYTHONPATH=str(seed_dir))
         out = subprocess.run(
             [sys.executable, "-c", code],
-            capture_output=True, text=True, env=env, check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+            check=True,
         )
         outputs.append(out.stdout.strip())
     assert outputs[0] == outputs[1]

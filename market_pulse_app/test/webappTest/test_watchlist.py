@@ -33,12 +33,11 @@ def test_watchlist_add_idempotent(client: Client, get_json: Callable[..., Any]):
     assert len(get_json("/api/watchlist")) == 1
 
 
-
 def test_watchlist_unknown(client: Client):
     """
     При попытке добавить несуществующий тикер возвращается статус 404.
     """
-    assert client.post("/api/watchlist", json = {"ticker": "NOPE"}).status_code == 404
+    assert client.post("/api/watchlist", json={"ticker": "NOPE"}).status_code == 404
 
 
 @pytest.mark.usefixtures("imported_data")

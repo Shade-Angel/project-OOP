@@ -11,11 +11,13 @@ def test_shape_ratio():
     shape = calculate_shape(returns)
     assert shape > 0
 
+
 def test_shape_empty():
     """
     Тест проверяет, что доходность для пустого ряда должен быть 0.
     """
     assert calculate_shape(pd.Series()) == 0.0
+
 
 def test_sortino_ration():
     """
@@ -24,6 +26,7 @@ def test_sortino_ration():
     returns = pd.Series([0.01, 0.02, -0.005, -0.01, 0.015, 0.01, -0.008])
     sortino = calculate_sortino(returns)
     assert sortino > 0
+
 
 def test_max_drawndown_negative():
     """
@@ -34,6 +37,7 @@ def test_max_drawndown_negative():
     assert max_down < 0
     assert abs(max_down - (-0.2)) < 0.01
 
+
 def test_var_negative():
     """
     Тест проверяет, что Убыток должен быть отрицательным.
@@ -41,6 +45,7 @@ def test_var_negative():
     returns = pd.Series([0.01, -0.02, 0.005, -0.01, 0.02])
     var = calculate_var(returns, confidence=0.95)
     assert var < 0
+
 
 def test_drawndown_nodecline():
     """

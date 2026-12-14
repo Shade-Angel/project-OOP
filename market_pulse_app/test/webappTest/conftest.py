@@ -43,12 +43,14 @@ def imported_data(session: Session) -> dict[str, int]:
         {"ticker": "SBER", "name": "Сбербанк", "sector": "Финансы"},
         {"ticker": "GAZP", "name": "Газпром", "sector": "Нефть и газ"},
     ]
-    df = pd.DataFrame({
-        "date": pd.to_datetime(["2024-01-02", "2024-01-03"] * 2),
-        "ticker": ["SBER", "SBER", "GAZP", "GAZP"],
-        "close": [100.0, 101.5, 150.0, 149.0],
-        "volume": [1000, 1100, 2000, 2100],
-    }).set_index("date")
+    df = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2024-01-02", "2024-01-03"] * 2),
+            "ticker": ["SBER", "SBER", "GAZP", "GAZP"],
+            "close": [100.0, 101.5, 150.0, 149.0],
+            "volume": [1000, 1100, 2000, 2100],
+        }
+    ).set_index("date")
 
     ids = import_assets(session, meta)
     import_quotes(session, df, ids)
@@ -72,6 +74,7 @@ def client(session: Session) -> Generator[TestClient, None, None]:
 @pytest.fixture
 def get_json(client: TestClient) -> Callable[..., Any]:
     """Выполняет GET-запрос, проверяет статус 200 и возвращает тело ответа."""
+
     def _request(url: str, **params: Any) -> Any:
         response = client.get(url, params=params or None)
         assert response.status_code == 200

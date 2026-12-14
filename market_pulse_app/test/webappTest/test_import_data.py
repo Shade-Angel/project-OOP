@@ -11,11 +11,7 @@ def test_import_assets(session: Session, imported_data: dict[str, int]):
     Тест проверяет, что активы импортируются и у первой котировки
     сохраняются правильные дата, цена закрытия и объём.
     """
-    stmt = (
-        select(Quote)
-        .where(Quote.asset_id == imported_data["SBER"])
-        .order_by(Quote.date)
-    )
+    stmt = select(Quote).where(Quote.asset_id == imported_data["SBER"]).order_by(Quote.date)
     first = session.scalars(stmt).first()
     assert first is not None
     assert first.date == date(2024, 1, 2)

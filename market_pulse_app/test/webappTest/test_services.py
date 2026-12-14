@@ -36,7 +36,6 @@ def test_summory_noquotes(session: Session, saved_asset):
     assert summary["metrics"] is None
 
 
-
 def test_leaders_order(session: Session, imported_data: dict[str, int]):
     """
     Тест проверяет сортировку лидеров роста и падения рынка.
@@ -58,7 +57,7 @@ def test_quotes_unknown(session: Session, imported_data: dict[str, int]):
     """
     Тест проверяет фильтрацию котировок по дате и возврат None для неизвестного тикера.
     """
-    quotes = asset_quotes(session, "SBER", start = date(2024, 1, 3))
+    quotes = asset_quotes(session, "SBER", start=date(2024, 1, 3))
     assert quotes is not None
     assert len(quotes) == 1
     assert quotes[0]["close"] == 101.5

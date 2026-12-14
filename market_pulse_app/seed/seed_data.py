@@ -31,13 +31,9 @@ def main():
             all_quotes.extend(rows)
             print(f"{len(rows)} записей")
 
-
     quotes = clean_data(all_quotes)
 
-    assets_meta = [
-        {"ticker": t, "name": n, "sector": s}
-        for t, n, s in ASSETS
-    ]
+    assets_meta = [{"ticker": t, "name": n, "sector": s} for t, n, s in ASSETS]
 
     dataset = build_dataset_json(quotes, assets_meta)
 

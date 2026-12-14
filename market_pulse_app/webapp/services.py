@@ -29,9 +29,9 @@ def _quotes_frame(quotes: list[Quote], ticker: str) -> pd.DataFrame:
         {
             "ticker": ticker,
             "close": [q.close for q in quotes],
-            "volume": [q.volume for q in quotes] ,
+            "volume": [q.volume for q in quotes],
         },
-        index = pd.DatetimeIndex([q.date for q in quotes], name = "date"),
+        index=pd.DatetimeIndex([q.date for q in quotes], name="date"),
     )
 
 
@@ -40,7 +40,7 @@ def _row_dict(row: pd.Series) -> dict:
         "ticker": row["ticker"],
         "name": row["name"],
         "sector": row["sector"],
-        "last_price": float(row["last_price"])
+        "last_price": float(row["last_price"]),
     }
     for field in METRIC_FIELDS:
         value = float(row[field])
@@ -53,14 +53,8 @@ def _row_dict(row: pd.Series) -> dict:
 
 def _meta(assets: list[Asset]) -> list[dict]:
     """Справочник активов в формате, нужны для calculate_metrics"""
-    return [
-        {
-            "ticker": asset.ticker,
-            "name": asset.name,
-            "sector": asset.sector
-        }
-        for asset in assets
-    ]
+    return [{"ticker": asset.ticker, "name": asset.name, "sector": asset.sector} for asset in assets]
+
 
 def asset_summary(session: Session, ticker: str) -> dict | None:
     asset = repositories.get_ticker_asset(session, ticker)
@@ -116,16 +110,9 @@ def market_leaders(session: Session, limit: int = 5) -> dict[str, list[dict]]:
         }
     metrics = calculate_metrics(pd.concat(frames), _meta(assets))
     return {
-        "up": [
-                _row_dict(r)
-               for _, r in metrics.nlargest(limit, "total").iterrows()
-            ],
-        "down": [
-                _row_dict(r)
-                for _, r in metrics.nsmallest(limit, "total").iterrows()
-        ],
+        "up": [_row_dict(r) for _, r in metrics.nlargest(limit, "total").iterrows()],
+        "down": [_row_dict(r) for _, r in metrics.nsmallest(limit, "total").iterrows()],
     }
-
 
 
 def watchlist(session: Session, user_id: int = 1) -> list[dict]:
@@ -137,7 +124,6 @@ def watchlist(session: Session, user_id: int = 1) -> list[dict]:
             result.append(summary)
 
     return result
-
 
 
 def watchlist_add(session: Session, ticker: str, user_id: int = 1) -> dict | None:
@@ -167,13 +153,7 @@ CHART_FUNCS = {
     "distribution": plot_distribution,
 }
 REPORTS_DIR = Path(__file__).resolve().parent.parent / "reports"
-MARKET_CHARTS = (
-    "leaders",
-    "volatility",
-    "correlation",
-    "risk_return",
-    "sectors"
-)
+MARKET_CHARTS = ("leaders", "volatility", "correlation", "risk_return", "sectors")
 
 
 def compare_assets(session: Session, ticker_a: str, ticker_b: str) -> dict | None:
@@ -183,10 +163,12 @@ def compare_assets(session: Session, ticker_a: str, ticker_b: str) -> dict | Non
         return None
     quotes_a = repositories.list_quotes(session, asset_a.id)
     quotes_b = repositories.list_quotes(session, asset_b.id)
-    wide = pd.DataFrame({
-        asset_a.ticker: {q.date: q.close for q in quotes_a},
-        asset_b.ticker: {q.date: q.close for q in quotes_b},
-    }).sort_index()
+    wide = pd.DataFrame(
+        {
+            asset_a.ticker: {q.date: q.close for q in quotes_a},
+            asset_b.ticker: {q.date: q.close for q in quotes_b},
+        }
+    ).sort_index()
     common = wide.dropna()
     dates: list[str] = []
     normalized: dict[str, list[float]] = {asset_a.ticker: [], asset_b.ticker: []}
@@ -211,7 +193,6 @@ def compare_assets(session: Session, ticker_a: str, ticker_b: str) -> dict | Non
         "correlation": correlation,
         "metrics": metrics,
     }
-
 
 
 def render_chart(session: Session, ticker: str, kind: str) -> bytes | None:

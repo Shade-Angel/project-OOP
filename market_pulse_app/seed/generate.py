@@ -43,15 +43,17 @@ def generate_synthetic(ticker: str) -> list[dict]:
         low = min(open_, close) * (1 - abs(random.gauss(0, 0.008)))
         volume = random.randint(500_000, 30_000_000)
 
-        result.append({
-            "ticker": ticker,
-            "date": d.isoformat(),
-            "open": round(open_, 2),
-            "high": round(high, 2),
-            "low": round(low, 2),
-            "close": round(close, 2),
-            "volume": volume,
-            "source": "synthetic",
-        })
+        result.append(
+            {
+                "ticker": ticker,
+                "date": d.isoformat(),
+                "open": round(open_, 2),
+                "high": round(high, 2),
+                "low": round(low, 2),
+                "close": round(close, 2),
+                "volume": volume,
+                "source": "synthetic",
+            }
+        )
 
     return result

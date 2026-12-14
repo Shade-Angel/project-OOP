@@ -25,14 +25,15 @@ def main():
     corr_matrix = calculate_correlation_matrix(df)
     sector_df = calculate_sector(metrics)
 
-    print('Графики')
+    print("Графики")
     report_dir = setup_dir()
     key_tickers = ["SBER", "GAZP", "YDEX"]
     generate_price_charts(df, key_tickers, report_dir)
     generate_comparison_charts(metrics, corr_matrix, sector_df, report_dir)
     print(f"Папка для графиков: {report_dir.absolute()}")
 
-    print('Вроде работает')
+    print("Вроде работает")
+
 
 if __name__ == "__main__":
     main()

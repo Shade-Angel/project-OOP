@@ -58,4 +58,4 @@ def test_leaders_limit_bad(client: Client):
     """
     Тест проверяет, что  при limit=0 эндпоинт возращается ошибка 422
     """
-    assert client.get("/api/market/leaders", params = {"limit": 0}).status_code == 422
+    assert client.get("/api/market/leaders", params={"limit": 0}).status_code == 422

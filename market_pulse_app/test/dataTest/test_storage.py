@@ -6,10 +6,26 @@ from seed.storage import build_dataset_json, load_json, save_json
 
 def quotes():
     return [
-        {"ticker": "SBER", "date": "2023-01-03", "open": 100.0, "high": 110.0,
-         "low": 95.0, "close": 105.0, "volume": 1000, "source": "moex"},
-        {"ticker": "GAZP", "date": "2023-01-04", "open": 200.0, "high": 210.0,
-         "low": 195.0, "close": 205.0, "volume": 2000, "source": "synthetic"},
+        {
+            "ticker": "SBER",
+            "date": "2023-01-03",
+            "open": 100.0,
+            "high": 110.0,
+            "low": 95.0,
+            "close": 105.0,
+            "volume": 1000,
+            "source": "moex",
+        },
+        {
+            "ticker": "GAZP",
+            "date": "2023-01-04",
+            "open": 200.0,
+            "high": 210.0,
+            "low": 195.0,
+            "close": 205.0,
+            "volume": 2000,
+            "source": "synthetic",
+        },
     ]
 
 

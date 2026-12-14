@@ -15,9 +15,9 @@ def import_assets(session: Session, assets_meta: list[dict]) -> dict[str, int]:
     ids = {}
     for meta in assets_meta:
         asset = Asset(
-            ticker = meta["ticker"],
-            name = meta.get("name", meta["ticker"]),
-            sector = meta.get("sector", "Unknown"),
+            ticker=meta["ticker"],
+            name=meta.get("name", meta["ticker"]),
+            sector=meta.get("sector", "Unknown"),
         )
         session.add(asset)
         session.flush()
@@ -37,14 +37,12 @@ def import_quotes(session: Session, df: pd.DataFrame, ids: dict[str, int]) -> in
             "close": float(close),
             "volume": int(volume),
         }
-        for ticker, dt, close, volume in zip(
-            data["ticker"], dates, data["close"], data["volume"], strict = True
-        )
+        for ticker, dt, close, volume in zip(data["ticker"], dates, data["close"], data["volume"], strict=True)
     ]
 
     total = 0
     for start in range(0, len(rows), BATCH_SIZE):
-        batch = rows[start:start + BATCH_SIZE]
+        batch = rows[start : start + BATCH_SIZE]
         session.execute(insert(Quote), batch)
         total += len(batch)
     return total
@@ -71,6 +69,7 @@ def main() -> None:
         count = import_quotes(session, df, ids)
         session.commit()
         print(f"Импортированы активы и котировки: {len(ids)} активов, {count} котировок")
+
 
 if __name__ == "__main__":
     main()
