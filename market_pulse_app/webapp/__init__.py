@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from webapp.core.config import CORS_ORIGINS
-from webapp.routes.api import router
+from webapp.routes import router
 
 
 def create_app() -> FastAPI:
