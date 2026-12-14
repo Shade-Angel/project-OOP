@@ -10,7 +10,7 @@ def calculate_skewness(returns: pd.Series) -> float:
     """
     if returns.empty or returns.isna().all():
         return 0.0
-    return float(returns.dropna().skew())  # type: ignore
+    return float(returns.dropna().skew())  # pyright: ignore[reportArgumentType]
 
 
 def calculate_kurtosis(returns: pd.Series) -> float:
@@ -22,7 +22,7 @@ def calculate_kurtosis(returns: pd.Series) -> float:
     """
     if returns.empty or returns.isna().all():
         return 0.0
-    return float(returns.dropna().kurtosis())  # type: ignore
+    return float(returns.dropna().kurtosis())  # pyright: ignore[reportArgumentType]
 
 
 def get_distribution(returns: pd.Series) -> dict:
