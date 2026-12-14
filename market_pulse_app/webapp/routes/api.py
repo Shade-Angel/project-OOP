@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, Response
 from sqlalchemy.orm import Session
 
 from webapp import repositories, services
-from webapp.database import get_db
+from webapp.core.database import get_db
 from webapp.schemas import AssetOut, AssetSummaryOut, CompareOut, LeadersOut, QuoteOut, WatchlistAdd
 
 router = APIRouter(prefix="/api")

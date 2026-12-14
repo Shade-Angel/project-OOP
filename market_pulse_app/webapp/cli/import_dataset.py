@@ -5,7 +5,7 @@ from sqlalchemy import insert
 from sqlalchemy.orm import Session
 
 from analytics.data_loader import load_market_data
-from webapp.database import Base, SessionLocal, engine
+from webapp.core.database import Base, SessionLocal, engine
 from webapp.models import Asset, Quote, WatchlistItem
 
 BATCH_SIZE = 5000

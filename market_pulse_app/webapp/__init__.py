@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from webapp.config import CORS_ORIGINS
+from webapp.core.config import CORS_ORIGINS
 from webapp.routes.api import router
 
 

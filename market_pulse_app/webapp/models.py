@@ -3,7 +3,7 @@ from datetime import date as dt_date
 from sqlalchemy import BigInteger, Date, Float, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from webapp.database import Base
+from webapp.core.database import Base
 
 
 class Asset(Base):

@@ -9,8 +9,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from webapp import create_app
-from webapp.database import Base, get_db
-from webapp.import_dataset import import_assets, import_quotes
+from webapp.cli.import_dataset import import_assets, import_quotes
+from webapp.core.database import Base, get_db
 from webapp.models import Asset
 
 
