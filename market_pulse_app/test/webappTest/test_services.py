@@ -26,7 +26,7 @@ def test_asset_metrics(session: Session, imported_data: dict[str, int]):
     assert abs(metrics["total"] - 0.015) < 1e-9
 
 
-def test_summory_noquotes(session: Session, saved_asset):
+def test_summary_noquotes(session: Session, saved_asset):
     """
     Тест проверяет, что актив без котировок имеет счётчик = 0, метрики = None.
     """

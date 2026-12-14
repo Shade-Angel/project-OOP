@@ -24,7 +24,7 @@ METRIC_FIELDS = (
 
 
 def _quotes_frame(quotes: list[Quote], ticker: str) -> pd.DataFrame:
-    """Котировки в формате, нужны для analytucs"""
+    """Котировки в формате, нужном для analytics"""
     return pd.DataFrame(
         {
             "ticker": ticker,
@@ -52,7 +52,7 @@ def _row_dict(row: pd.Series) -> dict:
 
 
 def _meta(assets: list[Asset]) -> list[dict]:
-    """Справочник активов в формате, нужны для calculate_metrics"""
+    """Справочник активов в формате, нужном для calculate_metrics"""
     return [{"ticker": asset.ticker, "name": asset.name, "sector": asset.sector} for asset in assets]
 
 

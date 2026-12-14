@@ -36,7 +36,7 @@ def no_weekends(df: pd.DataFrame):
     print("первые 15 - ", miss[:15])
 
 
-def days_yaer(df: pd.DataFrame):
+def days_year(df: pd.DataFrame):
     dates = pd.Series(df.index.unique())
     print("  Количество торговых дней  ")
     print(dates.dt.year.value_counts().sort_index())
@@ -51,7 +51,7 @@ def history(df: pd.DataFrame):
 def run(df):
     weekend_sessions(df)
     no_weekends(df)
-    days_yaer(df)
+    days_year(df)
     history(df)
 
 

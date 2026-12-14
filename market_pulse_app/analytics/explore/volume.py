@@ -35,7 +35,7 @@ def by_weekday(df: pd.DataFrame):
     d["wd"] = d["date"].dt.day_of_week
     g = d.groupby("wd").agg(volume=("volume", "mean"), ret=("ret", "mean"))
     g.index = [names[i] for i in g.index]
-    print("Средний объём и доходность по дням недел")
+    print("Средний объём и доходность по дням недели")
     print(g)
 
 

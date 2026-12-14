@@ -41,7 +41,7 @@ def day_range(df: pd.DataFrame):
     d = df.reset_index().copy()
     d["range"] = (d["high"] - d["low"]) / d["close"]
     r = d.iloc[d["range"].argmax()]
-    print("Самых большой размах")
+    print("Самый большой размах")
     print(r["ticker"], r["date"].date(), "  |  ", r["range"])
 
 
