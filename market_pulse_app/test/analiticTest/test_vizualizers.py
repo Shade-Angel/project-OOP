@@ -1,9 +1,6 @@
-import sys
 from pathlib import Path
 
 import pandas as pd
-
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from analytics.visualizers.comparison_charts import plot_leaders
 from analytics.visualizers.price_charts import plot_price, plot_rsi

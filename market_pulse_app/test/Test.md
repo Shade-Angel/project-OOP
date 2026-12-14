@@ -4,7 +4,7 @@
 - analiticTest/ - тесты аналитики: метрики, риск, статистика, индикаторы и графики (PNG во временную папку).
 - dataTest/ - тесты данных делает очистку, генерацию, сохранение.
 - webappTest/ - тесты веб-приложения: модели, импорт, repositories, services, API, watchlist, compare, PNG.
-- check_vis.py (в analiticTest) - ручная проверка графиков на реальном датасете, не тест.
+- scripts/check_vis.py - ручная проверка графиков на реальном датасете (python -m scripts.check_vis), пишет PNG в temp_reports/, не тест.
 
 ## Запуск
 
@@ -15,6 +15,11 @@
 ```
 
 (или просто pytest -q). Пути импорта задаёт pytest.ini (testpaths = test, pythonpath = . seed).
+
+```bash
+    #Ручная проверка графиков
+    python -m scripts.check_vis
+```
 
 ## Результат
 
@@ -31,3 +36,4 @@
 - Старый раннер run_test.py удалён, не поддерживал фикстуры pytest, заменён pytest.
 - Тесты графиков пишут PNG в temp_reports и удаляют файлы за собой.
 - Тип клиентской фикстуры - TestClient (fastapi.testclient), не httpx.Client.
+- python -m scripts.check_vis не входит в pytest

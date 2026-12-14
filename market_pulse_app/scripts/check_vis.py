@@ -1,7 +1,4 @@
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from analytics.data_loader import load_market_data
 from analytics.visualizers.price_charts import generate_price_charts
@@ -10,7 +7,7 @@ from analytics.visualizers.price_charts import generate_price_charts
 def main():
     print("проверка работы check_vis.py")
     df, _ = load_market_data()
-    reports_dir = Path(__file__).parent.parent / "reports"
+    reports_dir = Path(__file__).resolve().parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)
 
     generate_price_charts(df, ["SBER", "GAZP", "YDEX"], reports_dir)
