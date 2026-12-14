@@ -34,7 +34,7 @@ def test_same_result():
     from pathlib import Path
 
     seed_dir = Path(__file__).resolve().parents[2] / "seed"
-    code = "from generate import generate_synthetic; print(generate_synthetic('SBER')[0]['close'])"
+    code = "from seed.generate import generate_synthetic; print(generate_synthetic('SBER')[0]['close'])"
     outputs = []
     for hash_seed in ("1", "2"):
         env = dict(os.environ, PYTHONHASHSEED=hash_seed, PYTHONPATH=str(seed_dir))

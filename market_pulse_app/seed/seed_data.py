@@ -1,10 +1,10 @@
 import time
 
-from clean import clean_data
-from config import ASSETS, OUTPUT_FILE
-from generate import generate_synthetic
-from load import fetch_moex
-from storage import build_dataset_json, save_json
+from seed.clean import clean_data
+from seed.config import ASSETS, OUTPUT_FILE
+from seed.generate import generate_synthetic
+from seed.load import fetch_moex
+from seed.storage import build_dataset_json, save_json
 
 
 def main():

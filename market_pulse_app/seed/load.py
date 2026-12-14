@@ -5,7 +5,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from config import END_DATE, START_DATE
+from seed.config import END_DATE, START_DATE
 
 
 def _open_url(url: str):
