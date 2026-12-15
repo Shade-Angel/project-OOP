@@ -1,4 +1,5 @@
 """Запросы к пользователям"""
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

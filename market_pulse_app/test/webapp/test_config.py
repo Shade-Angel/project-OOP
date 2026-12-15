@@ -6,4 +6,4 @@ def test_base_dir():
 
 
 def test_env_example():
-    assert(config.BASE_DIR / ".env.example").exists
+    assert (config.BASE_DIR / ".env.example").exists
