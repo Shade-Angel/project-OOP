@@ -1,5 +1,5 @@
 import { api } from "@/shared/api/client";
-import { type AssetSummary } from "@/shared/api/types";
+import type { AssetSummary } from "@/shared/api/types";
 
 export const getWatchlist = (): Promise<AssetSummary[]> =>
     api.get<AssetSummary[]>("/api/watchlist").then((r) => r.data);
