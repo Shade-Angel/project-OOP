@@ -1,4 +1,4 @@
-import { HomePage } from "@/pages/home/HomePages";
+import { HomePage } from "@/pages/home/HomePage";
 import { WatchlistPage } from "@/pages/watchlist/WatchlistPage";
 import { Empty } from "@/shared/ui/State";
 import { Layout } from "@/widgets/layout/Layout";

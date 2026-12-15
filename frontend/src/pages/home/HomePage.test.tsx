@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { HomePage } from "./HomePages";
+import { HomePage } from "./HomePage";
 import { renderWithProviders } from "@/test/msw/utils";
 
 describe("Тесты Главной страницы", () => {
