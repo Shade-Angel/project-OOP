@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from analytics.data_loader import load_market_data
 from webapp.core.database import Base, SessionLocal, engine
-from webapp.models import Asset, Quote, WatchlistItem
+from webapp.models import Asset, Quote, User, WatchlistItem
 
 BATCH_SIZE = 5000
 
@@ -55,6 +55,8 @@ def main() -> None:
     Base.metadata.create_all(engine)
 
     with SessionLocal() as session:
+        if session.get(User, 1) is None:
+            session.add(User(id=1, public_id="legacy-demo"))
         if args.force:
             session.query(WatchlistItem).delete()
             session.query(Quote).delete()

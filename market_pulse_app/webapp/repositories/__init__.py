@@ -2,6 +2,7 @@
 
 from webapp.repositories.assets import get_ticker_asset, list_assets
 from webapp.repositories.quotes import list_quotes
+from webapp.repositories.users import create_user, get_user_by_id
 from webapp.repositories.watchlist import (
     add_watchlist_item,
     delete_watchlist_item,
@@ -11,8 +12,10 @@ from webapp.repositories.watchlist import (
 
 __all__ = [
     "add_watchlist_item",
+    "create_user",
     "delete_watchlist_item",
     "get_ticker_asset",
+    "get_user_by_id",
     "get_watchlist_item",
     "list_assets",
     "list_quotes",
