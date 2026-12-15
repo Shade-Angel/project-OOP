@@ -20,7 +20,7 @@ const fallbackMetrics = (ticker: string, name: string, sector: string): AssetMet
     rsi: 0,
 });
 
-export function WatchlistPge() {
+export function WatchlistPage() {
     const { data, isPending, isError, error, refetch } = useWatchlist();
     const { toggle } = useToggleWatchlist();
 
@@ -34,7 +34,7 @@ export function WatchlistPge() {
             {isPending && <Loading />}
             {isError && <ErrorBox message={errorMessage(error)} onRetry={() => refetch()} />}
             {!isPending && !isError && (data ?? []).length === 0 && (
-                <Empty title="тут пока пусто" hint="Добавить бумагу можно нажав звездочку на главном.">
+                <Empty title="Тут пока пусто" hint="Добавить бумагу можно нажав звездочку на главном.">
                     <Link className="btn ptn-primary" to="/">
                         Перейти к рынку
                     </Link>

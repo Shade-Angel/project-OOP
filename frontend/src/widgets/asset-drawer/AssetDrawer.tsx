@@ -14,11 +14,11 @@ const METRICS: { key: MetricKey; label: string; pct?: boolean }[] = [
     { key: "total", label: "За период", pct: true },
     { key: "monthly", label: "За месяц", pct: true },
     { key: "volatility", label: "Волатильность", pct: true },
-    { key: "sharpe", label: "Sharpe", pct: true },
-    { key: "sortino", label: "Sortino", pct: true },
-    { key: "max_down", label: "максимальная просадка", pct: true },
+    { key: "sharpe", label: "Sharpe" },
+    { key: "sortino", label: "Sortino" },
+    { key: "max_down", label: "Максимальная просадка", pct: true },
     { key: "var_95", label: "VaR 95", pct: true },
-    { key: "rsi", label: "RSI", pct: true },
+    { key: "rsi", label: "RSI" },
 ];
 
 export function AssetDrawer({ ticker, onClose }: { ticker: string; onClose: () => void }) {
@@ -79,9 +79,9 @@ export function AssetDrawer({ ticker, onClose }: { ticker: string; onClose: () =
                             ))}
                         </div>
                         <div className="sub">
-                            Цена закрытия, {series.length} точук из {quotes.data?.length ?? 0}
+                            Цена закрытия, {series.length} точек из {quotes.data?.length ?? 0}
                         </div>
-                        <div className="charbox">
+                        <div className="chartbox">
                             {quotes.isPending ? (
                                 <Loading />
                             ) : (
