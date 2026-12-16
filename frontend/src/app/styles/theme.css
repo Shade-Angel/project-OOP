@@ -616,6 +616,18 @@ tbody tr:last-child td {
     color: var(--loss);
 }
 
+.compare-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+    .compare-actions {
+        grid-template-columns: 1fr;
+    }
+}
 @media (max-width: 860px) {
     .leaders {
         grid-template-columns: 1fr;
