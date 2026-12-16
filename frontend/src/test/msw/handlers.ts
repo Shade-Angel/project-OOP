@@ -169,4 +169,28 @@ export const handlers = [
         watchlist = watchlist.filter((t) => t !== params.ticker);
         return new HttpResponse(null, { status: 204 });
     }),
+    http.get("/api/compare", ({ request }) => {
+        const url = new URL(request.url);
+        const a = (url.searchParams.get("a") ?? "").toUpperCase();
+        const b = (url.searchParams.get("b") ?? "").toUpperCase();
+        const ma = seedMetrics.find((m) => m.ticker === a);
+        const mb = seedMetrics.find((m) => m.ticker === b);
+        if (!ma || !mb) {
+            return HttpResponse.json({ detail: "не найден" }, { status: 404 });
+        }
+        if (a === b) {
+            return HttpResponse.json({ detail: "Тикеры должны различаться" }, { status: 422 });
+        }
+        const dates = Array.from({ length: 30 }, (_, i) =>
+            new Date(Date.UTC(2026, 9, i + 1)).toISOString().slice(0, 10),
+        );
+        const series = (m: AssetMetrics) => dates.map((_, i) => Number((100 * (1 + (m.total * i) / 29)).toFixed(2)));
+        return HttpResponse.json({
+            tickers: [a, b],
+            dates,
+            normalized: { [a]: series(ma), [b]: series(mb) },
+            correlation: 0.72,
+            metrics: [ma, mb],
+        });
+    }),
 ];
