@@ -1,10 +1,8 @@
 from datetime import date
+
 from sqlalchemy.orm import Session
-from webapp.services import (
-    asset_quotes,
-    asset_summary,
-    market_leaders
-)
+
+from webapp.services import asset_quotes, asset_summary, market_leaders
 
 
 def test_asset_summary_none(session: Session):
@@ -53,7 +51,7 @@ def test_leaders_empty(session: Session):
     """
     Для пустой базы лидеров должны возращать пустые списки.
     """
-    assert market_leaders(session) == {"up": [], "down": []}   
+    assert market_leaders(session) == {"up": [], "down": []}
 
 
 def test_quotes_unknown(session: Session, imported_data: dict[str, int]):

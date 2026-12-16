@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def calculate_sma(prices: pd.Series, window: int = 20) -> pd.Series:
     """
     Скользящая средняя
@@ -13,7 +14,7 @@ def calculate_bollinger(
     """
     Полосы Боллинджера, возращает(lower, middle, upper)
     """
-    middle = prices.rolling(window=window).mean()  
+    middle = prices.rolling(window=window).mean()
     std = prices.rolling(window=window).std()
     upper = middle + (std * num)
     lower = middle - (std * num)

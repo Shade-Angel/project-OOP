@@ -2,7 +2,8 @@ import math
 import random
 import zlib
 from datetime import datetime, timedelta
-from config import START_DATE, END_DATE, BASE_PRICES
+
+from config import BASE_PRICES, END_DATE, START_DATE
 
 
 def _generate_dates() -> list:

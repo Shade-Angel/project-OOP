@@ -1,7 +1,9 @@
 """Слой репозиториев: только запросы к БД, без бизнес-логики."""
 from datetime import date
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
 from webapp.models import Asset, Quote, WatchlistItem
 
 

@@ -1,5 +1,23 @@
-line-length = 100
+line-length = 120
 target-version = "py311"
 
 [lint]
-select = ["F"]
+select = [
+    "E",
+    "W", 
+    "F",   
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "FAST",
+    "PT",
+]
+
+ignore = [
+    "B008",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"

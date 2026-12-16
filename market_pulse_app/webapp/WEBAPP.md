@@ -9,6 +9,8 @@ import_dataset.py - переливает data/dataset.json в PostgreSQL; пов
 routes/api.py - APIRouter с префиксом /api; пока только /api/health.
 repositories.py - запросы к БД.
 services.py - бизнес-логика (карточка актива, котировки, лидеры, watchlist) метрики считаются готовыми функциями
+routes/api.py - REST API: /api/health, /api/assets, /api/assets/{ticker},
+/api/assets/{ticker}/quotes, /api/market/leaders, /api/watchlist (GET/POST/DELETE).
 
 ## Запуск
 

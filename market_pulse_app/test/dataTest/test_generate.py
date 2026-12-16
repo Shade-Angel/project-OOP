@@ -13,7 +13,8 @@ def test_records_have_all_fields():
 
 def test_prices_positive_and_ohlc_consistent():
     for r in generate_synthetic("SBER"):
-        assert r["open"] > 0 and r["close"] > 0
+        assert r["open"] > 0
+        assert r["close"] > 0
         assert r["high"] >= max(r["open"], r["close"])
         assert r["low"] <= min(r["open"], r["close"])
 

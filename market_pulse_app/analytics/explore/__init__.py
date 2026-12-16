@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def with_return(df: pd.DataFrame) -> pd.DataFrame:
     out = df.sort_index().copy()
     out['ret'] = out.groupby('ticker')['close'].pct_change()

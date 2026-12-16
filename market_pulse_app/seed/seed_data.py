@@ -1,11 +1,12 @@
-import time
 import shutil
+import time
 from pathlib import Path
-from config import ASSETS, OUTPUT_FILE
-from load import fetch_moex
-from generate import generate_synthetic
+
 from clean import clean_data
-from storage import save_json, build_dataset_json
+from config import ASSETS, OUTPUT_FILE
+from generate import generate_synthetic
+from load import fetch_moex
+from storage import build_dataset_json, save_json
 
 
 def main():
@@ -26,7 +27,7 @@ def main():
         time.sleep(0.3)
 
     if failed:
-        for ticker, name, sector in failed:
+        for ticker, name, _sector in failed:
             print(f"  {ticker} ({name})...", end=" ")
             rows = generate_synthetic(ticker)
             all_quotes.extend(rows)
@@ -55,7 +56,7 @@ def main():
 def cleanup_pycache():
     root = Path(__file__).parent.parent
     pycache_dirs = list(root.rglob("__pycache__"))
-    
+
     for pycache in pycache_dirs:
         try:
             shutil.rmtree(pycache)
@@ -64,4 +65,3 @@ def cleanup_pycache():
 
 if __name__ == "__main__":
     main()
-    

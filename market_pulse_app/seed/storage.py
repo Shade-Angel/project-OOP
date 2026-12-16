@@ -1,6 +1,6 @@
 import json
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 def save_json(data: dict, filepath: Path) -> None:
@@ -12,7 +12,7 @@ def save_json(data: dict, filepath: Path) -> None:
 
 
 def load_json(filepath: Path) -> dict:
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -1,11 +1,12 @@
-import pandas as pd
-from pathlib import Path
 import sys
+from pathlib import Path
+
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from analytics.visualizers.price_charts import plot_price, plot_rsi
 from analytics.visualizers.comparison_charts import plot_leaders
+from analytics.visualizers.price_charts import plot_price, plot_rsi
 
 
 def test_plot_price_creates_file():
@@ -17,13 +18,13 @@ def test_plot_price_creates_file():
     }
     df = pd.DataFrame(data)
     df = df.set_index("date")
-    
+
     reports_dir = Path(__file__).parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)
-    
+
     plot_price(df, "SBER", reports_dir)
     assert (reports_dir / "price_SBER.png").exists()
-    
+
     (reports_dir / "price_SBER.png").unlink()
 
 
@@ -36,13 +37,13 @@ def test_plot_rsi_creates_file():
     }
     df = pd.DataFrame(data)
     df = df.set_index("date")
-    
+
     reports_dir = Path(__file__).parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)
-    
+
     plot_rsi(df, "SBER", reports_dir)
     assert (reports_dir / "rsi_SBER.png").exists()
-    
+
     (reports_dir / "rsi_SBER.png").unlink()
 
 
@@ -56,11 +57,11 @@ def test_plot_leaders_creates_file():
         "sharpe": [1.0, -0.5, 1.2],
         "max_down": [-0.2, -0.3, -0.25]
     })
-    
+
     reports_dir = Path(__file__).parent.parent / "temp_reports"
     reports_dir.mkdir(exist_ok=True)
-    
+
     plot_leaders(metrics, reports_dir)
     assert (reports_dir / "leaders.png").exists()
-    
+
     (reports_dir / "leaders.png").unlink()

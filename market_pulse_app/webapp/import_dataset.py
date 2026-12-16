@@ -1,7 +1,9 @@
 import argparse
+
 import pandas as pd
 from sqlalchemy import insert
 from sqlalchemy.orm import Session
+
 from analytics.data_loader import load_market_data
 from webapp.database import Base, SessionLocal, engine
 from webapp.models import Asset, Quote, WatchlistItem
@@ -20,7 +22,7 @@ def import_assets(session: Session, assets_meta: list[dict]) -> dict[str, int]:
         session.add(asset)
         session.flush()
         ids[asset.ticker] = asset.id
-   
+
     return ids
 
 
@@ -36,7 +38,7 @@ def import_quotes(session: Session, df: pd.DataFrame, ids: dict[str, int]) -> in
             "volume": int(volume),
         }
         for ticker, dt, close, volume in zip(
-            data["ticker"], dates, data["close"], data["volume"]
+            data["ticker"], dates, data["close"], data["volume"], strict = True
         )
     ]
 

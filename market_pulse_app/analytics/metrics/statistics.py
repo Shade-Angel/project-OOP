@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def calculate_skewness(returns: pd.Series) -> float:
     """
     Асимметрия распределения доходности.
@@ -37,7 +38,7 @@ def get_distribution(returns: pd.Series) -> dict:
             "max": 0.0,
             "count": 0
         }
-    
+
     clean = returns.dropna()
     return {
         "mean": float(clean.mean()),

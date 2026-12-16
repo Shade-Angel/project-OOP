@@ -2,10 +2,10 @@ import importlib.util
 import sys
 from pathlib import Path
 
-POINT = Path(__file__).resolve().parent   
-ROOT = POINT.parent 
-sys.path.insert(0, str(ROOT))  
-sys.path.insert(0, str(ROOT / "seed"))           
+POINT = Path(__file__).resolve().parent
+ROOT = POINT.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "seed"))
 
 
 def load_module(path: Path):
