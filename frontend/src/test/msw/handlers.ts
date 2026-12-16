@@ -130,7 +130,27 @@ export const handlers = [
         const m = seedMetrics.find((x) => x.ticker === params.ticker);
         return m ? HttpResponse.json(summaryOf(m)) : HttpResponse.json({ detail: "не найден" }, { status: 404 });
     }),
-    http.get("/api/assets/:ticker/quotes", ({ params }) => HttpResponse.json(quotesOf(String(params.ticker)))),
+    http.get("/api/assets/:ticker/quotes", ({ params, request }) => {
+        const url = new URL(request.url);
+        const start = url.searchParams.get("start");
+        const end = url.searchParams.get("end");
+        let rows = quotesOf(String(params.ticker));
+        if (start) {
+            rows = rows.filter((q) => q.date >= start);
+        }
+        if (end) {
+            rows = rows.filter((q) => q.date <= end);
+        }
+        return HttpResponse.json(rows);
+    }),
+    http.get(
+        "/api/reports/:kind/:ticker.png",
+        () => new HttpResponse(new Uint8Array([137, 80, 78, 71]), { headers: { "Content-Type": "image/png" } }),
+    ),
+    http.get(
+        "/api/reports/market/:name.png",
+        () => new HttpResponse(new Uint8Array([137, 80, 78, 71]), { headers: { "Content-Type": "image/png" } }),
+    ),
     http.get("/api/watchlist", () =>
         HttpResponse.json(watchlist.map((t) => summaryOf(seedMetrics.find((m) => m.ticker === t)!))),
     ),
@@ -148,5 +168,29 @@ export const handlers = [
     http.delete("/api/watchlist/:ticker", ({ params }) => {
         watchlist = watchlist.filter((t) => t !== params.ticker);
         return new HttpResponse(null, { status: 204 });
+    }),
+    http.get("/api/compare", ({ request }) => {
+        const url = new URL(request.url);
+        const a = (url.searchParams.get("a") ?? "").toUpperCase();
+        const b = (url.searchParams.get("b") ?? "").toUpperCase();
+        const ma = seedMetrics.find((m) => m.ticker === a);
+        const mb = seedMetrics.find((m) => m.ticker === b);
+        if (!ma || !mb) {
+            return HttpResponse.json({ detail: "не найден" }, { status: 404 });
+        }
+        if (a === b) {
+            return HttpResponse.json({ detail: "Тикеры должны различаться" }, { status: 422 });
+        }
+        const dates = Array.from({ length: 30 }, (_, i) =>
+            new Date(Date.UTC(2026, 9, i + 1)).toISOString().slice(0, 10),
+        );
+        const series = (m: AssetMetrics) => dates.map((_, i) => Number((100 * (1 + (m.total * i) / 29)).toFixed(2)));
+        return HttpResponse.json({
+            tickers: [a, b],
+            dates,
+            normalized: { [a]: series(ma), [b]: series(mb) },
+            correlation: 0.72,
+            metrics: [ma, mb],
+        });
     }),
 ];

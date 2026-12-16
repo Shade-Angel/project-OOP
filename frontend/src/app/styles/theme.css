@@ -552,6 +552,88 @@ tbody tr:last-child td {
     flex-wrap: wrap;
 }
 
+.asset-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.window {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+.pngs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.pngs a {
+    display: block;
+}
+
+.pngs img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+}
+
+.chartbox.tall {
+    height: 280px;
+}
+
+.leaders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.cards-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.col-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+}
+
+.col-title.gain {
+    color: var(--gain);
+}
+
+.col-title.loss {
+    color: var(--loss);
+}
+
+.compare-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+    .compare-actions {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 860px) {
+    .leaders {
+        grid-template-columns: 1fr;
+    }
+}
+
 @keyframes spin {
     to {
         transform: rotate(360deg);
