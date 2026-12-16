@@ -1,14 +1,18 @@
+import { Route, Routes } from "react-router-dom";
+import { AssetPage } from "@/pages/asset/AssetPage";
 import { HomePage } from "@/pages/home/HomePage";
 import { WatchlistPage } from "@/pages/watchlist/WatchlistPage";
 import { Empty } from "@/shared/ui/State";
 import { Layout } from "@/widgets/layout/Layout";
-import { Route, Routes } from "react-router-dom";
+import { LeadersPage } from "@/pages/leaders/LeadersPage";
 
 export function App() {
     return (
         <Routes>
             <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/leaders" element={<LeadersPage />} />
+                <Route path="/asset/:ticker" element={<AssetPage />} />
                 <Route path="/watchlist" element={<WatchlistPage />} />
                 <Route
                     path="*"

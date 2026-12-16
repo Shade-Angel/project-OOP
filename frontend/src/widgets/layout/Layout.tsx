@@ -23,6 +23,7 @@ export function Layout() {
                     <NavLink to="/" end>
                         Главная
                     </NavLink>
+                    <NavLink to="/leaders">Лидеры</NavLink>
                     <NavLink to="/watchlist">
                         Наблюдение
                         {data && data.length > 0 && <span className="count">{data.length}</span>}

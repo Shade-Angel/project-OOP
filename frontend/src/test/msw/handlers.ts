@@ -130,7 +130,27 @@ export const handlers = [
         const m = seedMetrics.find((x) => x.ticker === params.ticker);
         return m ? HttpResponse.json(summaryOf(m)) : HttpResponse.json({ detail: "не найден" }, { status: 404 });
     }),
-    http.get("/api/assets/:ticker/quotes", ({ params }) => HttpResponse.json(quotesOf(String(params.ticker)))),
+    http.get("/api/assets/:ticker/quotes", ({ params, request }) => {
+        const url = new URL(request.url);
+        const start = url.searchParams.get("start");
+        const end = url.searchParams.get("end");
+        let rows = quotesOf(String(params.ticker));
+        if (start) {
+            rows = rows.filter((q) => q.date >= start);
+        }
+        if (end) {
+            rows = rows.filter((q) => q.date <= end);
+        }
+        return HttpResponse.json(rows);
+    }),
+    http.get(
+        "/api/reports/:kind/:ticker.png",
+        () => new HttpResponse(new Uint8Array([137, 80, 78, 71]), { headers: { "Content-Type": "image/png" } }),
+    ),
+    http.get(
+        "/api/reports/market/:name.png",
+        () => new HttpResponse(new Uint8Array([137, 80, 78, 71]), { headers: { "Content-Type": "image/png" } }),
+    ),
     http.get("/api/watchlist", () =>
         HttpResponse.json(watchlist.map((t) => summaryOf(seedMetrics.find((m) => m.ticker === t)!))),
     ),
