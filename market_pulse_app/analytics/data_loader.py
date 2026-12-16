@@ -1,13 +1,14 @@
 import json
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
+
 
 def load_market_data() -> tuple[pd.DataFrame, list[dict]]:
     base_dir = Path(__file__).parent.parent
     data_file = base_dir / "data" / "dataset.json"
 
-
-    with open(data_file, "r", encoding="utf-8") as file_name:
+    with open(data_file, encoding="utf-8") as file_name:
         data_json = json.load(file_name)
 
     df = pd.DataFrame(data_json["quotes"])

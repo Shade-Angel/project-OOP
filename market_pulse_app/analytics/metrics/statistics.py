@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def calculate_skewness(returns: pd.Series) -> float:
     """
     Асимметрия распределения доходности.
@@ -9,7 +10,7 @@ def calculate_skewness(returns: pd.Series) -> float:
     """
     if returns.empty or returns.isna().all():
         return 0.0
-    return float(returns.dropna().skew())#type: ignore
+    return float(returns.dropna().skew())  # pyright: ignore[reportArgumentType]
 
 
 def calculate_kurtosis(returns: pd.Series) -> float:
@@ -21,7 +22,7 @@ def calculate_kurtosis(returns: pd.Series) -> float:
     """
     if returns.empty or returns.isna().all():
         return 0.0
-    return float(returns.dropna().kurtosis())# type: ignore
+    return float(returns.dropna().kurtosis())  # pyright: ignore[reportArgumentType]
 
 
 def get_distribution(returns: pd.Series) -> dict:
@@ -29,15 +30,8 @@ def get_distribution(returns: pd.Series) -> dict:
     Сводная статистика распределения доходности.
     """
     if returns.empty or returns.isna().all():
-        return {
-            "mean": 0.0,
-            "std": 0.0,
-            "median": 0.0,
-            "min": 0.0,
-            "max": 0.0,
-            "count": 0
-        }
-    
+        return {"mean": 0.0, "std": 0.0, "median": 0.0, "min": 0.0, "max": 0.0, "count": 0}
+
     clean = returns.dropna()
     return {
         "mean": float(clean.mean()),
@@ -45,5 +39,5 @@ def get_distribution(returns: pd.Series) -> dict:
         "median": float(clean.median()),
         "min": float(clean.min()),
         "max": float(clean.max()),
-        "count": int(len(clean))
+        "count": int(len(clean)),
     }

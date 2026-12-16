@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+
 def calculate_shape(returns: pd.Series, risk: float = 0.07) -> float:
     """
     Доходность на единицу риска.
@@ -20,6 +21,7 @@ def calculate_shape(returns: pd.Series, risk: float = 0.07) -> float:
     excess_return = annual - risk
 
     return excess_return / volatility
+
 
 def calculate_sortino(returns: pd.Series, risk_free: float = 0.07) -> float:
     """
@@ -44,6 +46,7 @@ def calculate_sortino(returns: pd.Series, risk_free: float = 0.07) -> float:
     excess_return = annual - risk_free
 
     return excess_return / downside_devation
+
 
 def calculate_max_down(prices: pd.Series) -> float:
     """

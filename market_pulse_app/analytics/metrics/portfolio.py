@@ -1,17 +1,9 @@
-import pandas as pd
 import numpy as np
-from analytics.metrics.risk_metrics import(
-    calculate_shape,
-    calculate_sortino,
-    calculate_max_down,
-    calculate_var
-)
+import pandas as pd
+
+from analytics.metrics.risk_metrics import calculate_max_down, calculate_shape, calculate_sortino, calculate_var
+from analytics.metrics.statistics import calculate_kurtosis, calculate_skewness, get_distribution
 from analytics.metrics.technical import calculate_rsi
-from analytics.metrics.statistics import(
-    calculate_skewness,
-    calculate_kurtosis,
-    get_distribution
-)
 
 
 def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame:
@@ -22,12 +14,8 @@ def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame
         daily = ticker_df["close"].pct_change()
 
         total = (ticker_df["close"]).iloc[-1] / ticker_df["close"].iloc[0] - 1
-        if len(ticker_df) >= 21:
-            monthly = ticker_df["close"].pct_change(21).iloc[-1]
-        else:
-            monthly = 0.0
+        monthly = ticker_df["close"].pct_change(21).iloc[-1] if len(ticker_df) >= 21 else 0.0
         volatility = np.std(daily.dropna()) * np.sqrt(252)
-
         sharpe = calculate_shape(daily)
         sortino = calculate_sortino(daily)
         max_down = calculate_max_down(ticker_df["close"])
@@ -49,24 +37,26 @@ def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame
                 meta = a
                 break
 
-        res.append({
-            "ticker": ticker,
-            "name": meta.get("name", ticker),
-            "sector": meta.get("sector", "Unknown"),
-            "last_price": ticker_df["close"].iloc[-1],
-            "total": total,
-            "monthly": monthly,
-            "volatility": volatility,
-            "sharpe": sharpe,
-            "sortino": sortino,
-            "max_down": max_down,
-            "var_95": var_95,
-            "rsi": rsi,
-            "skewness": skewness,
-            "kurtosis": kurtosis,
-            "mean": distribution["mean"],
-            "return_std": distribution["std"]
-        })  
+        res.append(
+            {
+                "ticker": ticker,
+                "name": meta.get("name", ticker),
+                "sector": meta.get("sector", "Unknown"),
+                "last_price": ticker_df["close"].iloc[-1],
+                "total": total,
+                "monthly": monthly,
+                "volatility": volatility,
+                "sharpe": sharpe,
+                "sortino": sortino,
+                "max_down": max_down,
+                "var_95": var_95,
+                "rsi": rsi,
+                "skewness": skewness,
+                "kurtosis": kurtosis,
+                "mean": distribution["mean"],
+                "return_std": distribution["std"],
+            }
+        )
 
     return pd.DataFrame(res)
 
@@ -78,12 +68,10 @@ def calculate_correlation_matrix(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def calculate_sector(metrics: pd.DataFrame) -> pd.DataFrame:
-    sector = metrics.groupby("sector").agg({
-        "total": "mean",
-        "volatility": "mean",
-        "sharpe": "mean",
-        "max_down": "mean",
-        "ticker": "count"
-    }).rename(columns={"ticker": "assets_count"})
+    sector = (
+        metrics.groupby("sector")
+        .agg({"total": "mean", "volatility": "mean", "sharpe": "mean", "max_down": "mean", "ticker": "count"})
+        .rename(columns={"ticker": "assets_count"})
+    )
 
     return sector.sort_values("total", ascending=False)

@@ -1,12 +1,10 @@
 from pathlib import Path
+
 from analytics.data_loader import load_market_data
-from analytics.metrics.portfolio import (
-    calculate_metrics,
-    calculate_correlation_matrix,
-    calculate_sector
-)
-from analytics.visualizers.price_charts import generate_price_charts
+from analytics.metrics.portfolio import calculate_correlation_matrix, calculate_metrics, calculate_sector
 from analytics.visualizers.comparison_charts import generate_comparison_charts
+from analytics.visualizers.price_charts import generate_price_charts
+
 
 def setup_dir() -> Path:
     reports_dir = Path(__file__).parent.parent / "reports"
@@ -27,14 +25,15 @@ def main():
     corr_matrix = calculate_correlation_matrix(df)
     sector_df = calculate_sector(metrics)
 
-    print('Графики')
+    print("Графики")
     report_dir = setup_dir()
     key_tickers = ["SBER", "GAZP", "YDEX"]
     generate_price_charts(df, key_tickers, report_dir)
     generate_comparison_charts(metrics, corr_matrix, sector_df, report_dir)
     print(f"Папка для графиков: {report_dir.absolute()}")
 
-    print('Вроде работает')
+    print("Вроде работает")
+
 
 if __name__ == "__main__":
     main()

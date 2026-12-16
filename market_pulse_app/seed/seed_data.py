@@ -1,11 +1,10 @@
 import time
-import shutil
-from pathlib import Path
-from config import ASSETS, OUTPUT_FILE
-from load import fetch_moex
-from generate import generate_synthetic
-from clean import clean_data
-from storage import save_json, build_dataset_json
+
+from seed.clean import clean_data
+from seed.config import ASSETS, OUTPUT_FILE
+from seed.generate import generate_synthetic
+from seed.load import fetch_moex
+from seed.storage import build_dataset_json, save_json
 
 
 def main():
@@ -26,19 +25,15 @@ def main():
         time.sleep(0.3)
 
     if failed:
-        for ticker, name, sector in failed:
+        for ticker, name, _sector in failed:
             print(f"  {ticker} ({name})...", end=" ")
             rows = generate_synthetic(ticker)
             all_quotes.extend(rows)
             print(f"{len(rows)} записей")
 
-
     quotes = clean_data(all_quotes)
 
-    assets_meta = [
-        {"ticker": t, "name": n, "sector": s}
-        for t, n, s in ASSETS
-    ]
+    assets_meta = [{"ticker": t, "name": n, "sector": s} for t, n, s in ASSETS]
 
     dataset = build_dataset_json(quotes, assets_meta)
 
@@ -52,16 +47,5 @@ def main():
     print(f"Файл: {OUTPUT_FILE}")
 
 
-def cleanup_pycache():
-    root = Path(__file__).parent.parent
-    pycache_dirs = list(root.rglob("__pycache__"))
-    
-    for pycache in pycache_dirs:
-        try:
-            shutil.rmtree(pycache)
-        except Exception as e:
-            print(e)
-
 if __name__ == "__main__":
     main()
-    
