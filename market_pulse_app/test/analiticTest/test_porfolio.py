@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 from analytics.metrics.portfolio import(
     calculate_metrics,
     calculate_correlation_matrix,
@@ -28,7 +27,7 @@ def _make_df(mode: str = "single") -> pd.DataFrame:
         raise ValueError(f"Неизвестный mode: {mode}. Допустимые: 'single', 'two'")
     
     df = pd.DataFrame(data)
-    df.set_index("date", inplace=True)
+    df = df.set_index("date")
     return df
 
 

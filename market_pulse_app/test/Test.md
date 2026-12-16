@@ -8,11 +8,24 @@ dataTest/ - тесты данных: очистка, генерация и со�
 
 check_vis.py (лежит в analiticTest) - не тест, а ручная проверка: рисует графики на реальном датасете и показывает, что получилось. Раннер его не трогает.
 
+
+webappTest/ - тесты фикстуры в conftest.py, тесты моделей, импорта и **api**.
+
+
 ## Запуск
 
 Из корня проекта:
 
+```bash
+# Старый вариант
 python market_pulse_app/test/run_test.py
+```
+
+```bash
+# Новый вариант
+python -m pytest -q
+```
+(или просто pytest -q) в папке market_pulse_app
 
 ## Результат
 
@@ -21,3 +34,10 @@ python market_pulse_app/test/run_test.py
 Итого: (Сколько) пройдено, (Сколько) упало
 
 Если всё зелёно - код возврата 0, если что-то упало - 1. На это смотрит CI.
+
+## <p style="color: red;">Замечания!!</p>
+
+Пути импорта задаёт pytest.ini (testpaths = test, pythonpath = . seed),
+поэтому находятся и analytics, и webapp, и плоские импорты seed.
+
+<p style="font-size: 18px; color: red">Старый раннер test/run_test.py устарел, CI гоняет только pytest.</p>

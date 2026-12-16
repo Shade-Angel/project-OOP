@@ -6,5 +6,6 @@ market_pulse_app/*.pyc
 
 market_pulse_app/test/reports/
 market_pulse_app/test/temp_reports/
+.vscode/
 
 .env
