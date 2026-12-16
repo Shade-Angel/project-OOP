@@ -37,24 +37,26 @@ def calculate_metrics(df: pd.DataFrame, assets_meta: list[dict]) -> pd.DataFrame
                 meta = a
                 break
 
-        res.append({
-            "ticker": ticker,
-            "name": meta.get("name", ticker),
-            "sector": meta.get("sector", "Unknown"),
-            "last_price": ticker_df["close"].iloc[-1],
-            "total": total,
-            "monthly": monthly,
-            "volatility": volatility,
-            "sharpe": sharpe,
-            "sortino": sortino,
-            "max_down": max_down,
-            "var_95": var_95,
-            "rsi": rsi,
-            "skewness": skewness,
-            "kurtosis": kurtosis,
-            "mean": distribution["mean"],
-            "return_std": distribution["std"]
-        })
+        res.append(
+            {
+                "ticker": ticker,
+                "name": meta.get("name", ticker),
+                "sector": meta.get("sector", "Unknown"),
+                "last_price": ticker_df["close"].iloc[-1],
+                "total": total,
+                "monthly": monthly,
+                "volatility": volatility,
+                "sharpe": sharpe,
+                "sortino": sortino,
+                "max_down": max_down,
+                "var_95": var_95,
+                "rsi": rsi,
+                "skewness": skewness,
+                "kurtosis": kurtosis,
+                "mean": distribution["mean"],
+                "return_std": distribution["std"],
+            }
+        )
 
     return pd.DataFrame(res)
 
@@ -66,12 +68,10 @@ def calculate_correlation_matrix(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def calculate_sector(metrics: pd.DataFrame) -> pd.DataFrame:
-    sector = metrics.groupby("sector").agg({
-        "total": "mean",
-        "volatility": "mean",
-        "sharpe": "mean",
-        "max_down": "mean",
-        "ticker": "count"
-    }).rename(columns={"ticker": "assets_count"})
+    sector = (
+        metrics.groupby("sector")
+        .agg({"total": "mean", "volatility": "mean", "sharpe": "mean", "max_down": "mean", "ticker": "count"})
+        .rename(columns={"ticker": "assets_count"})
+    )
 
     return sector.sort_values("total", ascending=False)

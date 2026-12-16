@@ -37,8 +37,9 @@ def plot_volatility(metrics: pd.DataFrame, reports_dir: Path):
 
 def plot_correlation(corr_matrix: pd.DataFrame, reports_dir: Path):
     plt.figure(figsize=(12, 10))
-    sns.heatmap(corr_matrix, annot=True, cmap="coolwarm", vmin=-1, vmax=1, fmt=".2f",
-                linewidths=0.5, annot_kws={"size": 8})
+    sns.heatmap(
+        corr_matrix, annot=True, cmap="coolwarm", vmin=-1, vmax=1, fmt=".2f", linewidths=0.5, annot_kws={"size": 8}
+    )
     plt.title("Матрица корреляции доходностей")
     plt.tight_layout()
     plt.savefig(reports_dir / "correlation.png", dpi=300)
@@ -50,15 +51,24 @@ def plot_risk_return(metrics: pd.DataFrame, reports_dir: Path):
 
     sectors = metrics["sector"].unique()
     palette = [
-        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-        "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"
+        "#1f77b4",
+        "#ff7f0e",
+        "#2ca02c",
+        "#d62728",
+        "#9467bd",
+        "#8c564b",
+        "#e377c2",
+        "#7f7f7f",
+        "#bcbd22",
+        "#17becf",
     ]
 
     for i, sector in enumerate(sectors):
         data = metrics[metrics["sector"] == sector]
         color = palette[i % len(palette)]
-        plt.scatter(data["volatility"] * 100, data["total"] * 100,
-                   c=color, label=sector, s=100, alpha=0.7, edgecolors="black")
+        plt.scatter(
+            data["volatility"] * 100, data["total"] * 100, c=color, label=sector, s=100, alpha=0.7, edgecolors="black"
+        )
 
     plt.title("Риск и Доходность по секторам")
     plt.xlabel("Волатильность в %")
@@ -91,8 +101,9 @@ def plot_sectors(sector_df: pd.DataFrame, reports_dir: Path):
     plt.close()
 
 
-def generate_comparison_charts(metrics: pd.DataFrame, corr_matrix: pd.DataFrame,
-    sector_df: pd.DataFrame, reports_dir: Path):
+def generate_comparison_charts(
+    metrics: pd.DataFrame, corr_matrix: pd.DataFrame, sector_df: pd.DataFrame, reports_dir: Path
+):
     print("Общие графики")
     plot_leaders(metrics, reports_dir)
     plot_volatility(metrics, reports_dir)

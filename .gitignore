@@ -6,6 +6,14 @@ market_pulse_app/*.pyc
 
 market_pulse_app/test/reports/
 market_pulse_app/test/temp_reports/
+market_pulse_app/temp_reports/
 .vscode/
+
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 .env

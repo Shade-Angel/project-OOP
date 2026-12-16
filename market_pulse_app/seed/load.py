@@ -5,7 +5,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from config import END_DATE, START_DATE
+from seed.config import END_DATE, START_DATE
 
 
 def _open_url(url: str):
@@ -26,12 +26,14 @@ def fetch_moex(ticker: str) -> list[dict]:
     limit = 500
 
     while True:
-        params = urllib.parse.urlencode({
-            "from": START_DATE,
-            "till": END_DATE,
-            "interval": 24,
-            "start": start,
-        })
+        params = urllib.parse.urlencode(
+            {
+                "from": START_DATE,
+                "till": END_DATE,
+                "interval": 24,
+                "start": start,
+            }
+        )
         url = f"{base_url}?{params}"
 
         try:
@@ -49,7 +51,7 @@ def fetch_moex(ticker: str) -> list[dict]:
             break
 
         for row in rows:
-            item = dict(zip(columns, row, strict = False))
+            item = dict(zip(columns, row, strict=False))
             all_rows.append(item)
 
         if len(rows) < limit:
@@ -63,15 +65,17 @@ def fetch_moex(ticker: str) -> list[dict]:
 
     result = []
     for item in all_rows:
-        result.append({
-            "ticker": ticker,
-            "date": item["begin"][:10],
-            "open": float(item["open"]),
-            "high": float(item["high"]),
-            "low": float(item["low"]),
-            "close": float(item["close"]),
-            "volume": int(item["volume"]),
-            "source": "moex",
-        })
+        result.append(
+            {
+                "ticker": ticker,
+                "date": item["begin"][:10],
+                "open": float(item["open"]),
+                "high": float(item["high"]),
+                "low": float(item["low"]),
+                "close": float(item["close"]),
+                "volume": int(item["volume"]),
+                "source": "moex",
+            }
+        )
 
     return result

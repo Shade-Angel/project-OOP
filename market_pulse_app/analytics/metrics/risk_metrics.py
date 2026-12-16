@@ -22,6 +22,7 @@ def calculate_shape(returns: pd.Series, risk: float = 0.07) -> float:
 
     return excess_return / volatility
 
+
 def calculate_sortino(returns: pd.Series, risk_free: float = 0.07) -> float:
     """
     Учитывает только негативную волатильность (риск убытков).
@@ -45,6 +46,7 @@ def calculate_sortino(returns: pd.Series, risk_free: float = 0.07) -> float:
     excess_return = annual - risk_free
 
     return excess_return / downside_devation
+
 
 def calculate_max_down(prices: pd.Series) -> float:
     """
