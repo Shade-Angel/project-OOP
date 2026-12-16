@@ -22,5 +22,16 @@ export default defineConfig({
         globals: true,
         setupFiles: ["./src/test/msw/setup.ts"],
         css: false,
+        coverage: {
+            provider: "v8",
+            exclude: [
+                "src/app/main.tsx",
+                "src/shared/api/types.ts",
+                "src/test/**",
+                "**/*.test.*",
+                "eslint.config.js",
+                "vite.config.ts",
+            ],
+        },
     },
 });

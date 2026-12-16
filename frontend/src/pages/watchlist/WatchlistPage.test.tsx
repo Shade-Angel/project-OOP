@@ -22,4 +22,21 @@ describe("Тесты страницы 'Наблюдение'", () => {
         expect(await screen.findByText("Тут пока пусто")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Перейти к рынку" })).toBeInTheDocument();
     });
+
+    it("Тест рендерит карточку без метрик через fallback", async () => {
+        server.use(
+            http.get("/api/watchlist", () =>
+                HttpResponse.json([
+                    { ticker: "SBER", name: "Сбербанк", sector: "Финансы", quotes_count: 0, metrics: null },
+                ]),
+            ),
+        );
+        renderWithProviders(<WatchlistPage />, "/watchlist");
+
+        expect(await screen.findByText("SBER")).toBeInTheDocument();
+        expect(screen.getByText("0")).toBeInTheDocument();
+        expect(screen.getByText("0.0%")).toBeInTheDocument();
+        expect(screen.getByText(/Волатильность - 0%/)).toBeInTheDocument();
+        expect(screen.getByText(/Sharpe - 0\.00/)).toBeInTheDocument();
+    });
 });
