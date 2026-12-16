@@ -57,6 +57,7 @@ def main() -> None:
     with SessionLocal() as session:
         if session.get(User, 1) is None:
             session.add(User(id=1, public_id="legacy-demo"))
+            session.commit()
         if args.force:
             session.query(WatchlistItem).delete()
             session.query(Quote).delete()
