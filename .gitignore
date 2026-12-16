@@ -16,4 +16,10 @@ market_pulse_app/temp_reports/
 coverage.xml
 htmlcov/
 
+
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+
 .env

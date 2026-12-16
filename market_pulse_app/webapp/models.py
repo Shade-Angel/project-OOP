@@ -1,7 +1,8 @@
+from datetime import UTC, datetime
 from datetime import date as dt_date
 
-from sqlalchemy import BigInteger, Date, Float, ForeignKey, Integer, String, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import BigInteger, Date, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy.orm import Mapped, MappedAsDataclass, mapped_column, relationship
 
 from webapp.core.database import Base
 
@@ -34,6 +35,18 @@ class WatchlistItem(Base):
     __table_args__ = (UniqueConstraint("user_id", "asset_id", name="uq_watchlist_user_asset"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False, default=1)
     asset_id: Mapped[int] = mapped_column(Integer, ForeignKey("assets.id"), nullable=False)
     asset: Mapped["Asset"] = relationship("Asset")
+
+
+class User(MappedAsDataclass, Base):
+    __tablename__ = "users"
+
+    public_id: Mapped[str] = mapped_column(String(36), unique=True, nullable=False, index=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, default=None)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default_factory=lambda: datetime.now(UTC),
+    )
