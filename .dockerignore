@@ -1,0 +1,14 @@
+.git
+.github
+**/node_modules
+**/__pycache__
+**/.venv
+market_pulse_app/venv
+market_pulse_app/.mypy_cache
+market_pulse_app/.pytest_cache
+market_pulse_app/.ruff_cache
+market_pulse_app/temp_reports
+market_pulse_app/test/temp_reports
+frontend/coverage
+frontend/dist
+**/.env
