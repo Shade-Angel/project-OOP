@@ -35,6 +35,23 @@
     # http://127.0.0.1:8000/ отдаёт SPA, /api/* — JSON, /docs — Swagger
 ```
 
+## Запуск если есть Docker
+
+```bash
+    docker compose -f docker-compose.prod.yml up --build
+    # Перейти на http://localhoast:8000
+```
+
+## Доступ по локальной сети Wi-Fi
+
+1. Узнать IP машины: `ipconfig | findstr /i "IPv4"`
+2. Открыть порт в файрволе (терминал от администратора):
+   netsh advfirewall firewall add rule name="Market Pulse 8000" dir=in action=allow protocol=TCP localport=8000
+   netsh advfirewall firewall add rule name="Market Pulse 5173" dir=in action=allow protocol=TCP localport=5173
+3. Запустить прод-режим (или compose-вариант) и с телефона/ноутбука в том же Wi-Fi открыть
+   `http://192.168.1.42:8000` - пример
+4. Сервер слушает 0.0.0.0 (HOST в .env), поэтому доступен по всем интерфейсам машины.
+
 ## Проверки
 
 ```bash

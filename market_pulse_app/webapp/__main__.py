@@ -1,3 +1,5 @@
+import os
+
 import uvicorn
 
 if __name__ == "__main__":
@@ -6,5 +8,6 @@ if __name__ == "__main__":
         factory=True,
         reload=True,
         reload_dirs=["webapp", "analytics"],
-        port=8000,
+        host=os.environ.get("HOST", "0.0.0.0"),
+        port=int(os.environ.get("PORT", "8000")),
     )

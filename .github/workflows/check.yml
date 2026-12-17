@@ -60,3 +60,6 @@ jobs:
       - run: pnpm test
 
       - run: pnpm build
+
+      - name: CSS present in dist
+        run: node -e "const fs=require('fs');const ok=fs.readdirSync('dist/assets').some(f=>f.endsWith('.css'));if(!ok){console.error('no css in dist');process.exit(1)}"
