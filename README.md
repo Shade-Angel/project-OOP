@@ -11,7 +11,7 @@
     git clone https://github.com/Shade-Angel/project-OOP.git
     cd project-OOP/market_pulse_app
     python -m venv venv
-    venv\Scripts\activate            venv/bin/activate
+    venv\Scripts\activate
     pip install -r requirements.txt -r requirements-dev.txt
     copy .env.example .env           # Linux: cp .env.example .env
     docker compose up -d             # PostgreSQL на хост-порту 5433 у меня
@@ -63,10 +63,12 @@
 
 ## Переменные окружения (market_pulse_app/.env)
 
-| Переменная   | Значение по умолчанию                                               | Назначение                   |
-| ------------ | ------------------------------------------------------------------- | ---------------------------- |
-| DATABASE_URL | postgresql+psycopg2://postgres:postgres@localhost:5433/market_pulse | строка подключения           |
-| CORS_ORIGINS | http://localhost:5173                                               | разрешённые origin фронтенда |
+| Переменная   | Значение по умолчанию                                               | Назначение                                      |
+| ------------ | ------------------------------------------------------------------- | ----------------------------------------------- |
+| DATABASE_URL | postgresql+psycopg2://postgres:postgres@localhost:5433/market_pulse | строка подключения                              |
+| CORS_ORIGINS | http://localhost:5173                                               | разрешённые origin фронтенда интерфейсы uvicorn |
+| HOST         | 0.0.0.0                                                             |                                                 |
+| PORT         | 8000                                                                |                                                 |
 
 ## Структура
 
