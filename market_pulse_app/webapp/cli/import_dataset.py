@@ -1,7 +1,7 @@
 import argparse
 
 import pandas as pd
-from sqlalchemy import insert
+from sqlalchemy import insert, text
 from sqlalchemy.orm import Session
 
 from analytics.data_loader import load_market_data
@@ -48,6 +48,15 @@ def import_quotes(session: Session, df: pd.DataFrame, ids: dict[str, int]) -> in
     return total
 
 
+def _sync_users_sequence(session: Session) -> None:
+    if engine.dialect.name != "postgresql":
+        return
+    session.execute(
+        text("SELECT setval(pg_get_serial_sequence('users', 'id'), (SELECT COALESCE(MAX(id), 1) FROM users))")
+    )
+    session.commit()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Импорт данных в БД")
     parser.add_argument("--force", action="store_true", help="очистить таблицы и заново импортировать")
@@ -57,6 +66,8 @@ def main() -> None:
     with SessionLocal() as session:
         if session.get(User, 1) is None:
             session.add(User(id=1, public_id="legacy-demo"))
+            session.commit()
+        _sync_users_sequence(session)
         if args.force:
             session.query(WatchlistItem).delete()
             session.query(Quote).delete()

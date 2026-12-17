@@ -14,6 +14,6 @@ def test_spa_route():
     assert "text/html" in response.headers["content-type"]
 
 
-def test_unknow_api_404():
+def test_unknown_api_404():
     client = TestClient(create_app())
     assert client.get("/api/unknown").status_code == 404

@@ -17,7 +17,7 @@ def get_current_user(
     mp_uid: Annotated[str | None, Cookie()] = None,
 ) -> User:
     """Тут сделана ленивая идентификация, если нет cookie или она неизвестна = создаёт пользователя"""
-    user = repositories.get_user_by_id(session, mp_uid) if mp_uid else None
+    user = repositories.get_user_by_public_id(session, mp_uid) if mp_uid else None
     if user is None:
         user = repositories.create_user(session, str(uuid4()))
         session.commit()
